@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -85,14 +86,13 @@ def hardware_from_manifest(m: dict) -> dict:
 
 
 def _gpu_class(gpu_name: str) -> str:
-    """Lowercase slug for a GPU model, e.g. 'NVIDIA GeForce RTX 5090' -> 'nvidia-rtx-5090'."""
-    name = gpu_name.lower()
-    # Keep only the meaningful words.
-    for prefix in ("nvidia geforce ", "nvidia ", "amd radeon ", "amd ", "apple ", "intel arc "):
-        if name.startswith(prefix):
-            name = name[len(prefix):]
-            break
-    return name.replace(" ", "-").replace("_", "-")
+    """Lowercase slug for a GPU model, e.g. 'NVIDIA GeForce RTX 5090' -> 'nvidia-rtx-5090'.
+
+    Must match Nekko Agent's `hardwareClassOf` (packages/shared/src/benchmarks.ts)
+    exactly: the app looks results up by this class and picks match it by prefix.
+    """
+    name = re.sub(r"\b(geforce|radeon)\b", "", gpu_name.lower())
+    return re.sub(r"[^a-z0-9]+", "-", name).strip("-")
 
 
 def bench_results(run_dir: Path, skipped: list[str]) -> list[dict]:

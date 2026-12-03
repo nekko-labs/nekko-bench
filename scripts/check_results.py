@@ -4,6 +4,7 @@ Checks:
 - schema field equals "nekko-bench/results/1"
 - required top-level keys are present
 - every result's combo exists in combos
+- every result's hardware class is its GPU's class as the app computes it
 - every model-specific pick's combo ids exist in combos
 - for picks with model "*", recommended/fastest/reliable are engine ids (not combo ids)
 - file size is at most 512 KB
@@ -20,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -36,6 +38,12 @@ REQUIRED_RESULT_KEYS = {"combo", "hardware", "workload", "run", "date"}
 REQUIRED_HARDWARE_KEYS = {"gpu", "class", "vramGb", "os"}
 VALID_WORKLOADS = {"website", "chat", "code-edit", "agents"}
 VALID_ENGINES = {"llama", "flyx", "basalt", "mlx"}
+
+
+def hardware_class_of(gpu_name: str) -> str:
+    """Nekko Agent's `hardwareClassOf`: 'NVIDIA GeForce RTX 5090' -> 'nvidia-rtx-5090'."""
+    name = re.sub(r"\b(geforce|radeon)\b", "", gpu_name.lower())
+    return re.sub(r"[^a-z0-9]+", "-", name).strip("-")
 
 
 def check(index_path: Path = INDEX_PATH) -> list[str]:
@@ -84,6 +92,11 @@ def check(index_path: Path = INDEX_PATH) -> list[str]:
         missing_hw = REQUIRED_HARDWARE_KEYS - set(hw.keys())
         if missing_hw:
             errors.append(f"results[{i}] hardware missing keys: {sorted(missing_hw)}")
+        elif hw["class"] != hardware_class_of(hw["gpu"]):
+            errors.append(
+                f"results[{i}] hardware class {hw['class']!r} should be {hardware_class_of(hw['gpu'])!r} "
+                f"for GPU {hw['gpu']!r} (the app looks results up by that class)"
+            )
         workload = result.get("workload", "")
         if workload and workload not in VALID_WORKLOADS:
             errors.append(f"results[{i}] unknown workload {workload!r}")

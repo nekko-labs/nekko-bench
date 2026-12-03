@@ -138,6 +138,20 @@ class CheckResultsTests(unittest.TestCase):
         finally:
             path.unlink(missing_ok=True)
 
+    def test_hardware_class_must_match_the_app(self):
+        """The app looks results up by hardwareClassOf(gpu); a vendorless class is never found."""
+        self.assertEqual(cr.hardware_class_of("NVIDIA GeForce RTX 5090"), "nvidia-rtx-5090")
+        self.assertEqual(cr.hardware_class_of("Apple M5 Max"), "apple-m5-max")
+        self.assertEqual(cr.hardware_class_of("AMD Radeon RX 9070 XT"), "amd-rx-9070-xt")
+        hw = {**VALID_INDEX["results"][0]["hardware"], "class": "rtx-5090"}
+        result = {**VALID_INDEX["results"][0], "hardware": hw}
+        path = _write_index({**VALID_INDEX, "results": [result]})
+        try:
+            errors = cr.check(path)
+            self.assertTrue(any("'nvidia-rtx-5090'" in e for e in errors), errors)
+        finally:
+            path.unlink(missing_ok=True)
+
     def test_file_too_large_fails(self):
         # Build a padded index over 512 KB
         big_data = {**VALID_INDEX, "padding": "x" * (600 * 1024)}
