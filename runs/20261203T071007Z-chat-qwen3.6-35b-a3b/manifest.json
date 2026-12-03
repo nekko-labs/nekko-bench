@@ -1,0 +1,165 @@
+{
+  "kind": "chat",
+  "started": "20261203T071007Z",
+  "model": "qwen3.6-35b-a3b",
+  "weights": "~\\.lmstudio\\models\\unsloth\\Qwen3.6-35B-A3B-GGUF\\Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+  "ctx": 65536,
+  "approach": {
+    "name": "chat",
+    "source": "chat",
+    "origin": "builtin",
+    "sha256": "1a9075e1cf7fc45fcff6fbe1875ed3d0b3ca2e31a00499784030ab371edc7e04"
+  },
+  "prompt_sets": [
+    {
+      "name": "chat-throughput",
+      "source": "chat-throughput",
+      "origin": "builtin",
+      "sha256": "54c87ff1280222eabf8096ad5dc49ea815788daea858bcec000072d20ff6fd19"
+    }
+  ],
+  "sampling": {
+    "temperature": 0.2,
+    "seed": 1,
+    "thinking": false
+  },
+  "warmup": "Say hi.",
+  "rules": {
+    "distinct_prompts": true,
+    "gpu_idle": true
+  },
+  "steps": [
+    {
+      "workload": "chat",
+      "group": "chat",
+      "max_tokens": 128,
+      "check": "none",
+      "temperature": 0.2,
+      "prompts": [
+        "Write a short paragraph about why concurrency helps throughput.",
+        "Write a short paragraph about why caching makes web pages load faster.",
+        "Write a short paragraph about why version control helps teams work together."
+      ]
+    }
+  ],
+  "power": "GPU board power (nvidia-smi power.draw, 100 ms); CPU and system not measured",
+  "gpu": "NVIDIA GeForce RTX 5090, 621.40, 600.00 W",
+  "scripts": {
+    "commit": "cb9698db7d01830474ee3c29e01ba963c506a0aa"
+  },
+  "engines": {
+    "polystrata": {
+      "idle_w": 61.9,
+      "endpoint": {
+        "runtime": "polystrata",
+        "base_url": "http://127.0.0.1:8101/v1",
+        "model_id": "bench-qwen3.6-35b-a3b-ud-q4km",
+        "nekko_provider": "bench-polystrata"
+      },
+      "state": {
+        "gpu_used_mib_before_load": 3791,
+        "gpu_used_mib_after_load": 27944,
+        "load_seconds": 25.6
+      },
+      "summary": {
+        "chat": {
+          "decode_tps": 342.2,
+          "ttft_s": 0.083,
+          "tokens": 296,
+          "wall_s": 1.2,
+          "joules": 138.9,
+          "avg_w": 119.7,
+          "tokens_per_joule": 2.131,
+          "s_per_10k_tokens": 39.2,
+          "kj_per_10k_tokens": 4.7,
+          "ok": "n/a"
+        }
+      }
+    },
+    "llama-server": {
+      "idle_w": 62.1,
+      "endpoint": {
+        "runtime": "llama-server",
+        "base_url": "http://127.0.0.1:8090/v1",
+        "model_id": "bench-qwen3.6-35b-a3b-ud-q4km",
+        "nekko_provider": "bench-llama-server"
+      },
+      "state": {
+        "gpu_used_mib_before_load": 3845,
+        "gpu_used_mib_after_load": 26338,
+        "load_seconds": 13.2
+      },
+      "summary": {
+        "chat": {
+          "decode_tps": 240.1,
+          "ttft_s": 0.098,
+          "tokens": 336,
+          "wall_s": 1.7,
+          "joules": 264.9,
+          "avg_w": 153.1,
+          "tokens_per_joule": 1.268,
+          "s_per_10k_tokens": 51.5,
+          "kj_per_10k_tokens": 7.9,
+          "ok": "n/a"
+        }
+      }
+    },
+    "llama-server-mtp": {
+      "idle_w": 62.1,
+      "endpoint": {
+        "runtime": "llama-server-mtp",
+        "base_url": "http://127.0.0.1:8090/v1",
+        "model_id": "bench-qwen3.6-35b-a3b-ud-q4km",
+        "nekko_provider": "bench-llama-server"
+      },
+      "state": {
+        "gpu_used_mib_before_load": 3787,
+        "gpu_used_mib_after_load": 27281,
+        "load_seconds": 21.7
+      },
+      "summary": {
+        "chat": {
+          "decode_tps": 254.7,
+          "ttft_s": 0.094,
+          "tokens": 328,
+          "wall_s": 1.6,
+          "joules": 231.8,
+          "avg_w": 145.8,
+          "tokens_per_joule": 1.415,
+          "s_per_10k_tokens": 48.5,
+          "kj_per_10k_tokens": 7.1,
+          "ok": "n/a"
+        }
+      }
+    },
+    "nekko": {
+      "idle_w": 57.1,
+      "endpoint": {
+        "runtime": "nekko",
+        "base_url": "http://127.0.0.1:11500/v1",
+        "model_id": "lmstudio/unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_M",
+        "nekko_provider": "nekko-engine"
+      },
+      "state": {
+        "gpu_used_mib_before_load": 3627,
+        "gpu_used_mib_after_load": 28096,
+        "load_seconds": 6.4
+      },
+      "summary": {
+        "chat": {
+          "decode_tps": 260.1,
+          "ttft_s": 0.089,
+          "tokens": 328,
+          "wall_s": 1.5,
+          "joules": 220.6,
+          "avg_w": 146.1,
+          "tokens_per_joule": 1.487,
+          "s_per_10k_tokens": 46.0,
+          "kj_per_10k_tokens": 6.7,
+          "ok": "n/a"
+        }
+      }
+    }
+  },
+  "finished": "20261203T071539Z"
+}

@@ -77,6 +77,18 @@ MODELS = {
         "draft_kinds": ["draft-mtp", "draft-simple"],
         "draft_ns": (3, 6),
     },
+    # Unsloth's UD-Q4_K_M, the file PolyStrata's setup downloads (`--family qwen36 --model UD-Q4_K_M`),
+    # hard-linked into LM Studio's folder so Nekko and LM Studio read the same bytes. It carries the
+    # MTP layer PolyStrata drafts with. PolyStrata does not run the dense Qwen3.8-27B, so this
+    # 35B-A3B MoE is the model it is compared on.
+    "qwen3.6-35b-a3b": {
+        "file": HOME / ".lmstudio/models/unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+        "nekko": "lmstudio/unsloth/Qwen3.6-35B-A3B-GGUF/Qwen3.6-35B-A3B-UD-Q4_K_M",
+        "ollama": "bench-qwen3.6-35b-a3b-ud-q4km",
+        "tokenizer": "Qwen/Qwen3.6-35B-A3B",
+        "mtp_in_gguf": True,
+        "polystrata_config": "strata-qwen36-ud-q4_k_m.json",
+    },
     "gemma-4-e4b": {
         "file": HOME / ".lmstudio/models/lmstudio-community/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_K_M.gguf",
         "nekko": "lmstudio/lmstudio-community/gemma-4-E4B-it-GGUF/gemma-4-E4B-it-Q4_K_M",
@@ -116,6 +128,11 @@ BASALT_PORT = 8097
 FLYX_DIR = Path(os.environ.get("FLYX_DIR", HOME / ".bench/flyx"))
 FLYX_EXE = Path(os.environ.get("FLYX_EXE", FLYX_DIR / "app" / "flyx-0.2.3-windows-x86_64-cuda13.exe"))
 FLYX_PORT = 8099
+# PolyStrata (simplexai-labs/PolyStrata, MIT, what-if engine): a git clone whose setup
+# (START-HERE.bat --family ... --no-start) wrote terminal/strata-<model>.json, the venv and
+# the ready-made strata-poly engine. Its own MoE engine; it reads the GGUF in place.
+POLYSTRATA_DIR = Path(os.environ.get("POLYSTRATA_DIR", HOME / ".bench/polystrata/app"))
+POLYSTRATA_PORT = 8101
 # GPU memory anything other than the runtime under test may hold (the desktop
 # takes about 2.4 GB); above it a run waits rather than measure a crowded card.
 GPU_FREE_LIMIT_MIB = int(os.environ.get("BENCH_GPU_LIMIT_MIB", "6000"))
@@ -269,6 +286,7 @@ def unload_everything() -> None:
     vllm_stop()
     basalt_stop()
     flyx_stop()
+    polystrata_stop()
     time.sleep(3)
 
 
@@ -433,6 +451,58 @@ def load_flyx(model: str, drafter: str = "default") -> Endpoint:
     return Endpoint(name, f"http://127.0.0.1:{FLYX_PORT}/v1", m["ollama"], "bench-flyx")
 
 
+_POLYSTRATA: subprocess.Popen | None = None
+
+
+def polystrata_stop() -> None:
+    global _POLYSTRATA
+    if _POLYSTRATA is not None:
+        subprocess.run(["taskkill", "/PID", str(_POLYSTRATA.pid), "/T", "/F"], capture_output=True)
+        _POLYSTRATA = None
+    # server.py starts strata-poly.exe as a child; killing the listener's tree takes both.
+    run(["powershell", "-NoProfile", "-Command",
+         f"Get-NetTCPConnection -State Listen -LocalPort {POLYSTRATA_PORT} -ErrorAction SilentlyContinue | "
+         "ForEach-Object { taskkill /PID $_.OwningProcess /T /F }"], check=False)
+
+
+def load_polystrata(model: str) -> Endpoint:
+    """PolyStrata's server with the config its setup wrote, unchanged: its own engine
+    (strata-poly), its MTP drafting, expert profile and conversation cache, the same
+    64K context as the others, one request at a time (its default). Only the port moves."""
+    global _POLYSTRATA
+    m = MODELS[model]
+    if not m.get("polystrata_config"):
+        raise RuntimeError(f"PolyStrata has no config for {model}")
+    term = POLYSTRATA_DIR / "terminal"
+    cfg = term / m["polystrata_config"]
+    if not cfg.exists():
+        raise RuntimeError(f"{cfg} missing: run START-HERE.bat --family ... --no-start in {POLYSTRATA_DIR}")
+    args = json.loads(cfg.read_text(encoding="utf-8"))["args"]
+    served = Path(args[args.index("--model") + 1])
+    if not served.samefile(m["file"]):  # a hard link of the same file passes
+        raise RuntimeError(f"{cfg.name} serves {served}, not {m['file']}")
+    polystrata_stop()
+    log = open(POLYSTRATA_DIR.parent / "bench-polystrata.log", "w", encoding="utf-8")
+    env = {**os.environ, "PYTHONUTF8": "1"}
+    _POLYSTRATA = subprocess.Popen([str(term / ".venv/Scripts/python.exe"), str(term / "serve/server.py"),
+                                    "--engine", "strata", "--config", str(cfg), "--port", str(POLYSTRATA_PORT)],
+                                   cwd=term, env=env, stdout=log, stderr=subprocess.STDOUT,
+                                   creationflags=getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0) | getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    deadline = time.time() + 900
+    while time.time() < deadline:
+        if _POLYSTRATA.poll() is not None:
+            raise RuntimeError(f"polystrata exited ({_POLYSTRATA.returncode}); see {log.name}")
+        try:
+            if http_json(f"http://127.0.0.1:{POLYSTRATA_PORT}/health", timeout=5).get("loaded"):
+                break
+        except (urllib.error.URLError, OSError, ValueError):
+            pass
+        time.sleep(2)
+    else:
+        raise RuntimeError("polystrata did not come up")
+    return Endpoint("polystrata", f"http://127.0.0.1:{POLYSTRATA_PORT}/v1", m["ollama"], "bench-polystrata")
+
+
 def load_ollama(model: str) -> Endpoint:
     if not up("http://127.0.0.1:11434/api/version"):
         raise RuntimeError("Ollama is not serving on :11434 (start `ollama serve`)")
@@ -534,7 +604,8 @@ LOADERS = {"nekko": load_nekko, "nekko-matched": lambda m: load_nekko(m, "nekko-
            "ollama": load_ollama, "lmstudio": load_lmstudio, "llama-server": load_llama_server,
            "llama-server-mtp": load_llama_server_mtp, "vllm": load_vllm, "vllm-mtp": lambda m: load_vllm(m, True),
            "basalt": load_basalt, "flyx": load_flyx,
-           "flyx-dflash2": lambda m: load_flyx(m, "dflash2"), "flyx-dspine": lambda m: load_flyx(m, "dspine")}
+           "flyx-dflash2": lambda m: load_flyx(m, "dflash2"), "flyx-dspine": lambda m: load_flyx(m, "dspine"),
+           "polystrata": load_polystrata}
 
 # Where each runtime serves (OpenClaw and DeepSeek Harness configs, Nekko Agent providers).
 RUNTIME_URLS = {"nekko": f"http://127.0.0.1:{NEKKO_ENGINE_PORT}/v1",
@@ -547,7 +618,8 @@ RUNTIME_URLS = {"nekko": f"http://127.0.0.1:{NEKKO_ENGINE_PORT}/v1",
                 "vllm": f"http://127.0.0.1:{VLLM_PORT}/v1", "vllm-mtp": f"http://127.0.0.1:{VLLM_PORT}/v1",
                 "basalt": f"http://127.0.0.1:{BASALT_PORT}/v1",
                 "flyx": f"http://127.0.0.1:{FLYX_PORT}/v1", "flyx-dflash2": f"http://127.0.0.1:{FLYX_PORT}/v1",
-                "flyx-dspine": f"http://127.0.0.1:{FLYX_PORT}/v1"}
+                "flyx-dspine": f"http://127.0.0.1:{FLYX_PORT}/v1",
+                "polystrata": f"http://127.0.0.1:{POLYSTRATA_PORT}/v1"}
 
 # `nekko-opt` serves from llama-server's port when no preset can express the sweep's pick.
 def _opt_url(model_hint: str | None = None) -> str:
@@ -573,6 +645,8 @@ BENCH_PROVIDERS = [
     {"id": "bench-vllm", "kind": "vllm", "label": "vLLM (bench)", "baseUrl": f"http://127.0.0.1:{VLLM_PORT}/v1", "enabled": True},
     {"id": "bench-basalt", "kind": "openai-compat", "label": "Basalt (bench)", "baseUrl": f"http://127.0.0.1:{BASALT_PORT}/v1", "enabled": True},
     {"id": "bench-flyx", "kind": "openai-compat", "label": "flyx (bench)", "baseUrl": f"http://127.0.0.1:{FLYX_PORT}/v1", "enabled": True},
+    {"id": "bench-polystrata", "kind": "openai-compat", "label": "PolyStrata (bench)",
+     "baseUrl": f"http://127.0.0.1:{POLYSTRATA_PORT}/v1", "enabled": True},
 ]
 
 
