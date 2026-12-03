@@ -1,0 +1,24 @@
+{
+  "schema": "nekko-bench/picks/1",
+  "picks": [
+    {
+      "model": "qwen3.8-27b",
+      "hardwareClass": "nvidia-rtx-50",
+      "recommended": "qwen3.8-27b/flyx/dspine",
+      "fastest": "qwen3.8-27b/flyx/dspine",
+      "reliable": "qwen3.8-27b/llama/mtp",
+      "why": {
+        "recommended": "Fastest and most energy-efficient on website workloads (397 tok/s, 13.6 kJ/10k tok); strong on agent tasks (15/15, 9.0 s median). Best for long structured output once flyx is installed.",
+        "fastest": "397 tok/s on website, 29% faster than the next best combo (flyx+DFlash2 at 308 tok/s) on the same machine and GGUF.",
+        "reliable": "Nekko's shipped default: MTP + n-gram on llama.cpp, no extra downloads, exact greedy parity with the base model, stable across workloads."
+      }
+    },
+    {
+      "model": "*",
+      "hardwareClass": "nvidia-rtx",
+      "recommended": "flyx",
+      "fastest": "flyx",
+      "reliable": "llama"
+    }
+  ]
+}

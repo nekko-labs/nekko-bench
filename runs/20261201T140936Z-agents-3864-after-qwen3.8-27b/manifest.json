@@ -1,0 +1,61 @@
+{
+  "kind": "agents",
+  "started": "20261201T140936Z",
+  "model": "qwen3.8-27b",
+  "weights": "~\\.lmstudio\\models\\lmstudio-community\\Qwen3.8-27B-GGUF\\Qwen3.8-27B-Q4_K_M.gguf",
+  "vllm_weights": "cyankiwi/Qwen3.8-27B-AWQ-INT4",
+  "ctx": 65536,
+  "cells": [
+    "nekko@nekko"
+  ],
+  "tasks": [
+    "fix-bug",
+    "rename",
+    "csv-report",
+    "implement",
+    "find-answer"
+  ],
+  "reps": 3,
+  "timeout_s": 600,
+  "prompts": {
+    "fix-bug": "The tests in test.js are failing. Fix src/stats.js so that `node test.js` passes. Do not change test.js. Work only inside the current directory. Node.js is available as `node`. When you are done, reply with one short line saying what you did.",
+    "rename": "Rename the function fetchUserData to loadUserProfile everywhere in this project: its definition, its export, every import and every call site. `node index.js` must still print exactly what it prints now. Work only inside the current directory. Node.js is available as `node`. When you are done, reply with one short line saying what you did.",
+    "csv-report": "data/orders.csv lists orders. Create report.json in the project root with exactly two keys: \"paid_total\", the sum of `amount` over the orders whose status is \"paid\", rounded to 2 decimals, as a number; and \"top_customer\", the customer whose paid orders add up to the most, as a string. Orders with any other status do not count. Work only inside the current directory. Node.js is available as `node`. When you are done, reply with one short line saying what you did.",
+    "implement": "Implement slugify in src/slugify.js so that it follows every rule in SPEC.md exactly. `node test.js` must pass. Work only inside the current directory. Node.js is available as `node`. When you are done, reply with one short line saying what you did.",
+    "find-answer": "Which function in this project throws the error 'quota exceeded'? Write just the function name, nothing else, to a new file named ANSWER.txt in the project root. Work only inside the current directory. Node.js is available as `node`. When you are done, reply with one short line saying what you did."
+  },
+  "versions": {
+    "nekko-agent": "0.10.1004",
+    "nekko-engine": "llama.cpp b12658",
+    "ollama": "Warning: client version is 0.40.19",
+    "lmstudio-lms": "\u001b[38;5;166m   __   __  ___  ______          ___        _______   ____\u001b[0m",
+    "openclaw": "OpenClaw 2026.11.12 (d8f98b6)",
+    "vllm": "vllm/vllm-openai:v0.34.0",
+    "deepseek-harness": "0.2.2-rc.5"
+  },
+  "scripts": {
+    "commit": "08e22f9017eb785996e8c4716c9cc0427720cc3e"
+  },
+  "settings": {
+    "nekko": "chat --new --approve yolo, default thinking",
+    "openclaw": "agent exec --config <pinned> --json, default thinking and tool mode",
+    "dsh": "dsh headless --json --permission-mode workspace-write --approval-policy never, bench overlay (agents/dsh-bench-patch.yml), own DSH_HOME, telemetry off"
+  },
+  "runtimes": {
+    "nekko": {
+      "endpoint": {
+        "runtime": "nekko",
+        "base_url": "http://127.0.0.1:11600/v1",
+        "model_id": "lmstudio/lmstudio-community/Qwen3.8-27B-GGUF/Qwen3.8-27B-Q4_K_M",
+        "nekko_provider": "nekko-engine"
+      },
+      "state": {
+        "gpu_used_mib_before_load": 2442,
+        "gpu_used_mib_after_load": 25770,
+        "load_seconds": 12.3,
+        "gpu_used_mib_end": 25837
+      }
+    }
+  },
+  "finished": "20261201T141255Z"
+}

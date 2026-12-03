@@ -1,0 +1,75 @@
+---
+status: live
+last-updated: 2026-12-03
+owner: Philip
+---
+
+# Tasks -- nekko-bench
+
+---
+
+# Part 1 -- Plan
+
+## Stack
+
+- **Language:** Python 3.11+ (standard library only for the runner; json/pathlib/subprocess)
+- **CI:** GitHub Actions (ubuntu-latest)
+- **License:** MIT
+
+## Architecture Overview
+
+```
+/
+  scripts/          Python runner and feed tools
+    bench.py        main entry point
+    runtimes.py     runtime control (env vars for all paths)
+    agent_bench.py  agent tier (env vars for AGENT_BENCH_SHARED)
+    results_index.py  generates results/index.json from run folders
+    check_results.py  validates results/index.json
+    scrub.py         strips private paths from run folders
+    test_*.py        unit tests
+  approaches/        approach JSON (website, chat, code-edit)
+  prompts/           prompt set JSON
+  runs/              measurement run folders
+  results/
+    index.json       generated feed (validated in CI)
+    combos.json      curated combo catalog (source of truth)
+    picks.json       recommended/fastest/reliable picks per hardware
+  .github/workflows/validate.yml  CI
+  .agents/skills/nekko-bench/SKILL.md
+```
+
+## Coding Conventions
+
+- Standard library only in runner scripts (no pip installs)
+- All absolute paths in scripts come from env vars with documented defaults
+- `scrub.py` must be re-runnable and idempotent
+- Tests pass with `python -m unittest discover -s scripts -p "test_*.py"`
+
+## Constraints
+
+- `results/index.json` <= 512 KB
+- Schema must be `nekko-bench/results/1`
+- Every combo in results must exist in combos.json
+
+---
+
+# Part 2 -- Tasks
+
+## Done / Shipped
+
+- [x] **T1** -- Create `nekko-labs/nekko-bench` repo (public, MIT) and scaffold obsurdian workspace. Done: 2026-12-03
+- [x] **T2** -- Import bench/ from nekko-agent (commit e679558+) with scrub: home paths -> `~`, drop process lists, fix agent_bench SHARED and runtimes .scratch defaults to env vars. Done: 2026-12-03
+- [x] **T3** -- Fix `test_injection_summary.py` encoding (pass `encoding="utf-8"` to file reads). Done: 2026-12-03
+- [x] **T4** -- Create `results/combos.json` (curated catalog) and `results/picks.json` (Philip's picks). Done: 2026-12-03
+- [x] **T5** -- Write `scripts/results_index.py` (generates results/index.json from run folders). Done: 2026-12-03
+- [x] **T6** -- Write `scripts/check_results.py` (schema validation + size check) with unit tests. Done: 2026-12-03
+- [x] **T7** -- Write `.github/workflows/validate.yml` (run tests, validate feed, fail if index.json is stale). Done: 2026-12-03
+- [x] **T8** -- Write README.md, CONTRIBUTING.md, .agents/skills/nekko-bench/SKILL.md. Done: 2026-12-03
+- [x] **T9** -- Push initial import to main. Done: 2026-12-03
+- [x] **T10** -- nekko-agent PR #3990: delete bench/, update docs/benchmarks.md, fix all references. Done: 2026-12-03
+
+## Backlog / Planned
+
+- [ ] **T11** -- App-side reader: fetch results/index.json live, cache it, bundled snapshot (#3987 work item 6). Added: 2026-12-03
+- [ ] **T12** -- Run options on the model page: show combos with their numbers and risks (#3987 work item 7). Added: 2026-12-03

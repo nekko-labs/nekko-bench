@@ -1,0 +1,43 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run unit tests
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
+
+      - name: Regenerate results/index.json
+        run: python scripts/results_index.py --out /tmp/index-fresh.json
+
+      - name: Check index.json is up to date
+        run: |
+          python - <<'EOF'
+          import json, sys
+          committed = json.loads(open("results/index.json", encoding="utf-8").read())
+          generated = json.loads(open("/tmp/index-fresh.json", encoding="utf-8").read())
+          # Ignore timestamp and commit fields that change every run.
+          for key in ("generatedAt", "commit"):
+              committed.pop(key, None)
+              generated.pop(key, None)
+          if committed != generated:
+              print("FAIL: results/index.json is stale.")
+              print("Re-run: python scripts/results_index.py")
+              sys.exit(1)
+          print("OK: results/index.json matches the generator output.")
+          EOF
+
+      - name: Validate results/index.json
+        run: python scripts/check_results.py

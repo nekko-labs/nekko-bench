@@ -1,0 +1,75 @@
+---
+status: live
+last-updated: 2026-12-03
+owner: Philip
+---
+
+# Spec -- nekko-bench
+
+> **Source of truth for the project.** Describes what we are building and why.
+
+## Vision
+
+A public, reproducible benchmark of local AI engines and agent harnesses. Anyone with an NVIDIA GPU can clone it, rerun it, and add their own numbers by PR. The results feed is a validated JSON file the Nekko Agent app reads live to show users what to expect from each engine on hardware like theirs.
+
+## Why It Exists
+
+Nekko Agent runs local models. Users need to know what they will get: how fast each engine runs, how much energy it uses, and which is best for their use case. The numbers lived inside the nekko-agent repo (bench/), which made them hard to share or contribute to. A public, separately maintained repo:
+
+- Lets anyone rerun the benchmark on their own hardware
+- Lets the community contribute hardware profiles by PR
+- Gives the app a stable, versioned feed URL it can cache
+
+## Who It's For
+
+- **Nekko Labs**: the benchmark that feeds the app
+- **Power users**: people who want to understand the numbers before choosing an engine
+- **Contributors**: people who measured on their own hardware and want to share it
+
+## User Journeys
+
+1. A user opens the Nekko Agent model page. The app fetches `results/index.json`, shows tok/s and energy for their hardware class, and labels engines Recommended / Fastest / Most Reliable.
+2. A researcher clones the repo, runs `python scripts/bench.py --approach website --engines flyx,llama-server --model qwen3.8-27b`, and opens a PR adding their run folder.
+3. An agent reads the `nekko-bench` skill, checks the GPU is idle, runs the benchmark, and reports the table.
+
+## What Success Looks Like
+
+- Feed URL is stable and app reads it on first launch
+- CI validates the feed on every PR
+- At least one outside contributor adds a run within 60 days of launch
+
+## Feature Set
+
+### Results feed [shipped]
+
+`results/index.json` at `https://raw.githubusercontent.com/nekko-labs/nekko-bench/main/results/index.json`. Schema `nekko-bench/results/1`. Generated from run folders by `scripts/results_index.py`, validated by `scripts/check_results.py`. At most 512 KB. Includes:
+- `combos`: curated catalog of run options with label, summary, risks
+- `results`: measured numbers per combo, hardware class, workload
+- `picks`: Philip's recommended / fastest / reliable choices per model and hardware
+
+### Run harness [shipped]
+
+Standard-library Python 3 (`scripts/bench.py`). No install required. Measures tok/s, wall clock, GPU energy (nvidia-smi), passes completeness checks. Writes a run folder with manifest, raw.jsonl, results.md.
+
+### Scrub [shipped]
+
+`scripts/scrub.py` strips home paths and process command-line lists from run folders so contributors can safely share their data.
+
+### CI [shipped]
+
+GitHub Actions: unit tests + feed validation on every PR.
+
+### Agent skill [shipped]
+
+`.agents/skills/nekko-bench/SKILL.md` -- drives the harness from an agent.
+
+## Scope Boundaries
+
+- Not a model quality benchmark (completeness only, not correctness beyond the check)
+- Not a hosted API (raw GitHub URL is the first endpoint)
+- Not a cross-platform benchmark (Windows/NVIDIA primary; Apple Silicon via stream_bench.py)
+
+## Open Questions
+
+- When should a run be excluded from the feed? (current: include everything that maps to a known combo)
+- Feed signing: should index.json be signed? (deferred)
