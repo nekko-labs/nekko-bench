@@ -2,8 +2,9 @@
 
 Rewrites every text file under the given root (default: the repo root):
 - Replaces absolute home-directory paths with ~ in all their spellings
-  (Windows backslash, escaped JSON backslash, forward slash, /c/ POSIX)
-  for the users whose data is in this repo (phili, N3-T5, gomi on macOS).
+  (Windows backslash, escaped JSON backslash, forward slash, /c/ POSIX,
+  macOS /Users/, Linux /home/). No usernames are stored in this script;
+  the patterns match any username by structure.
 - Drops busiest_other_processes and gpu_processes keys from manifest.json
   files (they hold full command lines of unrelated processes).
 
@@ -27,27 +28,25 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Home-path patterns to replace with ~
+# A username component: one or more non-separator, non-whitespace, non-quote chars.
+_USER = r'[^/\\"\s]+'
+
+# Home-path patterns to replace with ~.
 # Order matters: replace the double-backslash (JSON-escaped) form before
 # the single-backslash form, so we do not double-replace.
-_PATTERNS = [
-    # Windows JSON-escaped double backslash
-    (re.compile(r"C:\\\\Users\\\\phili", re.IGNORECASE), "~"),
-    (re.compile(r"C:\\\\Users\\\\N3-T5", re.IGNORECASE), "~"),
-    # Windows single backslash (raw paths in non-JSON text or already-escaped JSON that read back)
-    (re.compile(r"C:\\Users\\phili", re.IGNORECASE), "~"),
-    (re.compile(r"C:\\Users\\N3-T5", re.IGNORECASE), "~"),
-    # Forward slashes (URLs, Python strings, POSIX)
-    (re.compile(r"C:/Users/phili", re.IGNORECASE), "~"),
-    (re.compile(r"C:/Users/N3-T5", re.IGNORECASE), "~"),
-    # POSIX /c/ form (Git Bash)
-    (re.compile(r"/c/Users/phili", re.IGNORECASE), "~"),
-    (re.compile(r"/c/Users/N3-T5", re.IGNORECASE), "~"),
-    # macOS home
-    (re.compile(r"/Users/gomi"), "~"),
-    # Residual username in path segments (e.g. rs\\N3-T5\\ after a partial earlier match)
-    (re.compile(r"(?<=[\\/])phili(?=[\\/])", re.IGNORECASE), "<user>"),
-    (re.compile(r"(?<=[\\/])N3-T5(?=[\\/])", re.IGNORECASE), "<user>"),
+_PATTERNS: list[tuple[re.Pattern, str]] = [
+    # JSON text: C:\\Users\\<name>  (double-escaped inside a JSON string)
+    (re.compile(r'C:\\\\Users\\\\' + _USER, re.IGNORECASE), "~"),
+    # Windows native: C:\Users\<name>
+    (re.compile(r'C:\\Users\\' + _USER, re.IGNORECASE), "~"),
+    # Forward-slash Windows: C:/Users/<name>
+    (re.compile(r'C:/Users/' + _USER, re.IGNORECASE), "~"),
+    # Git Bash / MSYS2: /c/Users/<name>
+    (re.compile(r'/c/Users/' + _USER, re.IGNORECASE), "~"),
+    # macOS: /Users/<name>
+    (re.compile(r'/Users/' + _USER), "~"),
+    # Linux: /home/<name>
+    (re.compile(r'/home/' + _USER), "~"),
 ]
 
 # Keys to drop from every JSON object in manifest.json (recursively)
@@ -59,14 +58,16 @@ _TEXT_EXTENSIONS = {
     ".js", ".ts", ".toml", ".cfg", ".ini", ".log", ".csv",
 }
 
-# Verify-only patterns: match if any private path is still present
-# These look for path-like occurrences, not bare name mentions.
-_VERIFY_PATTERNS = [
-    re.compile(r"Users[/\\]+phili", re.IGNORECASE),
-    re.compile(r"Users[/\\]+N3-T5", re.IGNORECASE),
-    re.compile(r"/Users/gomi"),
-    re.compile(r"[/\\]phili[/\\]", re.IGNORECASE),
-    re.compile(r"[/\\]N3-T5[/\\]", re.IGNORECASE),
+# Verify-only patterns: match if any home path is still present after scrubbing.
+# These mirror the replacement patterns exactly to avoid false positives from
+# legitimate paths like /users/rate.js in fixture files.
+_VERIFY_PATTERNS: list[re.Pattern] = [
+    re.compile(r'C:\\\\Users\\\\' + _USER, re.IGNORECASE),  # JSON double-escaped
+    re.compile(r'C:\\Users\\' + _USER, re.IGNORECASE),       # Windows backslash
+    re.compile(r'C:/Users/' + _USER, re.IGNORECASE),          # Windows forward slash
+    re.compile(r'/c/Users/' + _USER, re.IGNORECASE),          # Git Bash
+    re.compile(r'/Users/' + _USER),                            # macOS (case-sensitive)
+    re.compile(r'/home/' + _USER),                             # Linux
 ]
 
 
@@ -121,11 +122,6 @@ def scrub_file(path: Path, dry_run: bool) -> bool:
         original = path.read_bytes()
     except OSError:
         return False
-    # Detect line ending to preserve it
-    if b"\r\n" in original:
-        le = "\r\n"
-    else:
-        le = "\n"
     try:
         text = original.decode("utf-8", errors="replace")
     except Exception:
@@ -135,7 +131,6 @@ def scrub_file(path: Path, dry_run: bool) -> bool:
     if new_bytes == original:
         return False
     if not dry_run:
-        # Write preserving original line endings if the content used them
         path.write_bytes(new_bytes)
     return True
 

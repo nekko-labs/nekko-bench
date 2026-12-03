@@ -8,7 +8,7 @@
       "label": "Base (llama.cpp, no drafting)",
       "summary": "Plain llama.cpp serving the GGUF with no speculative decoding; the baseline every other combo is compared against.",
       "risks": [
-        "Slowest option: 73 tok/s on website, about 5x slower than Nekko default (182 tok/s) and 29x slower than flyx+DSpine (397 tok/s) on the same machine.",
+        "Slowest option: 73 tok/s on website, 2.5x slower than Nekko default (182 tok/s) and 5.4x slower than flyx+DSpine (397 tok/s) on the same machine.",
         "No speculative decoding; decode speed is set by VRAM bandwidth alone."
       ]
     },
@@ -20,7 +20,7 @@
       "summary": "The Nekko engine's shipped default: llama.cpp with the model's built-in MTP layer and prompt-lookup (n-gram) speculative decoding. No separate drafter download.",
       "risks": [
         "Slower than flyx+DSpine on website (182 vs 397 tok/s) and uses more energy per token (23.4 vs 13.6 kJ/10k tok).",
-        "Speculative decoding increases VRAM use (f16 KV cache: about 26 GB on RTX 5090 at 64K context)."
+        "Speculative decoding increases VRAM: at 64K context, GPU allocation was 25.5 GB vs 22.7 GB for the base engine (each figure includes ~3 GB desktop overhead; measured on RTX 5090)."
       ]
     },
     "qwen3.8-27b/llama/dflash2": {
@@ -31,7 +31,7 @@
       "summary": "Nekko engine with the z-lab DFlash 2 block drafter. Faster than Nekko default on website (251 vs 182 tok/s); a separate drafter file is required.",
       "risks": [
         "Requires a separate DFlash 2 drafter download (z-lab/Qwen3.8-27B-DFlash2-GGUF).",
-        "Slightly slower on 128-token chats than Nekko default (129 vs 143 tok/s) because the block drafter does not help short replies.",
+        "Slightly slower on 128-token chats than Nekko default (129 vs 143 tok/s): the block drafter does not help short replies.",
         "With a q8_0 KV cache greedy output may not exactly match the base model; Nekko's current f16 KV default gives exact token parity (#3541)."
       ]
     },
@@ -42,10 +42,9 @@
       "label": "flyx (MTP default)",
       "summary": "flyx serving the same GGUF with its MTP default (the model's built-in MTP layer plus prompt lookup). Faster than Nekko default on website (319 vs 182 tok/s).",
       "risks": [
-        "flyx is a third-party what-if engine (enwove/flyx, Apache-2.0) and is not stable software.",
-        "llama-benchy prompt-processing figures for flyx are not comparable to llama.cpp: flyx reuses its cached prompt, reporting hundreds of thousands of tok/s for pp.",
-        "No Nekko support for flyx in this release; it is measured as a what-if for future engine work (#3987)."
-      ]
+        "flyx is a third-party engine (enwove/flyx, v0.2.3), newer and far less tested than llama.cpp."
+      ],
+      "notes": "llama-benchy prompt-processing figures for flyx are not comparable to llama.cpp: flyx reuses its cached prompt, so pp tok/s figures from that tool are not meaningful for this combo."
     },
     "qwen3.8-27b/flyx/dflash2": {
       "model": "qwen3.8-27b",
@@ -54,10 +53,9 @@
       "label": "flyx + DFlash 2",
       "summary": "flyx with the z-lab DFlash 2 block drafter. Slightly slower on website than flyx MTP default (308 vs 319 tok/s) and uses more energy per token.",
       "risks": [
-        "Slower on website than flyx with its MTP default (308 vs 319 tok/s).",
-        "Higher energy per token than flyx MTP (18.1 vs 15.7 kJ/10k tok on website).",
+        "Slower on website than flyx MTP default (308 vs 319 tok/s) and uses more energy per token (18.1 vs 15.7 kJ/10k tok).",
         "Requires a separate DFlash 2 drafter download (z-lab/Qwen3.8-27B-DFlash2-GGUF).",
-        "flyx is a third-party what-if engine and is not stable software."
+        "flyx is a third-party engine (enwove/flyx, v0.2.3), newer and far less tested than llama.cpp."
       ]
     },
     "qwen3.8-27b/flyx/dspine": {
@@ -69,8 +67,7 @@
       "risks": [
         "Slowest of the flyx drafters on 128-token chats (124 vs 182 tok/s for flyx MTP default): DSpine's 16-token blocks do not help short replies.",
         "Requires a separate DSpine checkpoint download (tencent/Qwen3.8-27B-DSpine-b16).",
-        "llama.cpp does not support DSpine yet (ggml-org/llama.cpp#31941 is open); only available via flyx.",
-        "flyx is a third-party what-if engine and is not stable software."
+        "flyx is a third-party engine (enwove/flyx, v0.2.3), newer and far less tested than llama.cpp; llama.cpp does not yet support DSpine (ggml-org/llama.cpp#31941)."
       ]
     },
     "qwen3.8-27b/basalt/pack": {
@@ -80,12 +77,10 @@
       "label": "Basalt (NVFP4 pack)",
       "summary": "Basalt serving its own NVFP4 quantization of QUASAR's QAT checkpoint, with a built-in MTP layer and DFlash 2 drafter. 353 tok/s on website.",
       "risks": [
-        "Basalt serves its own NVFP4 pack (not the same GGUF bytes as the other combos; different quantization and checkpoint).",
-        "Cannot directly compare quantization quality or decode values to GGUF Q4_K_M results.",
-        "llama-benchy prompt-processing figures for Basalt are not comparable: Basalt reuses its cached prompt, reporting hundreds of thousands of tok/s for pp.",
-        "Basalt is a third-party what-if engine (jesdga95/basalt) and is not stable software.",
-        "No Nekko support for Basalt in this release; it is measured as a what-if for future engine work (#3987)."
-      ]
+        "Basalt serves its own NVFP4 quantization (not the GGUF Q4_K_M the other combos use), so decode values are not directly comparable across combos.",
+        "Basalt is a third-party engine (jesdga95/basalt, v0.6.0), newer and far less tested than llama.cpp."
+      ],
+      "notes": "llama-benchy prompt-processing figures for Basalt are not comparable to llama.cpp: Basalt reuses its cached prompt, so pp tok/s figures from that tool are not meaningful for this combo."
     }
   }
 }
