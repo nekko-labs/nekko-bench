@@ -54,6 +54,14 @@ z-lab DFlash 2 file as `nekko-dflash2`, and `flyx-dspine` uses `tencent/Qwen3.8-
 (Apache-2.0). Put the release exe in `FLYX_DIR/app` and the drafter folder in `FLYX_DIR/drafters`
 (`hf download tencent/Qwen3.8-27B-DSpine-b16 --local-dir ...`); nothing of it ships in Nekko.
 
+**PolyStrata** ([simplexai-labs/PolyStrata](https://github.com/simplexai-labs/PolyStrata), MIT) is another
+what-if engine: its own MoE engine (`strata-poly`) behind a Python server, with MTP drafting, an expert cache and
+a conversation cache. It does not run the dense Qwen3.8-27B, so it is measured on `qwen3.6-35b-a3b`: Unsloth's
+UD-Q4_K_M, the file its setup downloads, hard-linked into LM Studio's folder so every runtime serves the same bytes.
+Clone it to `POLYSTRATA_DIR` (default `~/.bench/polystrata/app`) and run its setup once without starting it:
+`START-HERE.bat --yes --family qwen36 --model UD-Q4_K_M --context 65536 --vision no --data-dir <dir> --no-start`.
+The `polystrata` engine starts `terminal/serve/server.py` with the config setup wrote, unchanged except the port.
+
 It prints a table per workload and writes `runs/<timestamp>-<approach>-<model>/`:
 `manifest.json` (the machine, each engine's load state, the approach and prompt sets
 with their source and sha256, every prompt, the summary), `raw.jsonl` (every

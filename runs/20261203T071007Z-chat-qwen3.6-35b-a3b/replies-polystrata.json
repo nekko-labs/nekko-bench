@@ -1,0 +1,17 @@
+[
+ {
+  "workload": "chat",
+  "i": 0,
+  "text": "Concurrency improves throughput by allowing a system to handle multiple tasks simultaneously, thereby maximizing resource utilization and minimizing idle time. Instead of waiting for one operation to complete before starting the next, a concurrent system can switch between tasks, keeping the CPU and other resources busy while some operations are blocked on I/O or network delays. This overlap of execution ensures that the system processes more units of work per unit of time, significantly increasing overall efficiency and capacity."
+ },
+ {
+  "workload": "chat",
+  "i": 1,
+  "text": "Caching accelerates web page loading by storing copies of frequently accessed resources, such as images, scripts, and HTML files, in a local storage location closer to the user, such as their browser cache or a nearby server. Instead of retrieving these files from the original, often distant, origin server every time a page is visited, the browser or intermediary servers serve the cached versions instantly. This significantly reduces network latency, minimizes bandwidth usage, and decreases the load on the origin server, resulting in a smoother and faster user experience."
+ },
+ {
+  "workload": "chat",
+  "i": 2,
+  "text": "Version control serves as the backbone of collaborative software development by providing a single source of truth that allows multiple team members to work simultaneously without overwriting each other\u2019s changes. By maintaining a detailed history of every modification, it enables developers to isolate features, experiment freely, and easily revert to previous states if errors occur, thereby reducing conflict and anxiety. Furthermore, tools like pull requests facilitate structured code reviews and clear communication, ensuring that quality standards are met and that everyone remains aligned on the project\u2019s evolving direction."
+ }
+]

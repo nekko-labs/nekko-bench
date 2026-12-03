@@ -1,0 +1,17 @@
+[
+ {
+  "workload": "chat",
+  "i": 0,
+  "text": "Concurrency enhances throughput by allowing a system to manage multiple tasks simultaneously, thereby maximizing resource utilization and minimizing idle time. Instead of waiting for a single operation, such as a slow disk read or network request, to complete before starting the next, a concurrent system can switch to processing other independent tasks during these waiting periods. This overlap of execution ensures that CPU cycles, memory, and I/O channels remain actively engaged rather than sitting idle, effectively increasing the total amount of work completed per unit of time."
+ },
+ {
+  "workload": "chat",
+  "i": 1,
+  "text": "Caching accelerates web page loading by storing frequently accessed resources, such as images, scripts, and HTML files, in a temporary storage location closer to the user, typically within their browser or a local server. When a user revisits a site or requests a resource that has already been fetched, the system retrieves it from this local cache rather than initiating a new, time-consuming request to the origin server. This process significantly reduces network latency, minimizes bandwidth usage, and decreases the load on the server, resulting in an almost instantaneous display of content and a smoother, more responsive user experience."
+ },
+ {
+  "workload": "chat",
+  "i": 2,
+  "text": "Version control serves as the backbone of collaborative software development by providing a single source of truth that allows multiple team members to work simultaneously without overwriting each other\u2019s changes. By maintaining a detailed history of every modification, it enables developers to isolate features, experiment freely, and easily revert to previous states if errors occur, thereby reducing the risk of conflicts. Furthermore, tools like pull requests facilitate structured code reviews and clear communication, ensuring that quality standards are met and that everyone remains aligned on the project\u2019s direction, ultimately streamlining the workflow and accelerating delivery."
+ }
+]
