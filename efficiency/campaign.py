@@ -44,10 +44,12 @@ def grade(text, patch, a, b):
         return False
 
 
-def infer(content, seed, limit=60, cache=False):
+def infer(content, seed, limit=60, cache=False, grammar=None):
     payload = dict(messages=[dict(role='user', content=content)], temperature=0,
                    seed=seed, max_tokens=limit, cache_prompt=cache,
                    chat_template_kwargs={'enable_thinking': False})
+    if grammar:
+        payload['grammar'] = grammar
     req = urllib.request.Request('http://127.0.0.1:19864/v1/chat/completions',
                                  json.dumps(payload).encode(), {'Content-Type': 'application/json'})
     with urllib.request.urlopen(req, timeout=90) as response:
