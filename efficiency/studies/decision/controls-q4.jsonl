@@ -1,0 +1,180 @@
+{"kind": "tools", "i": 1, "flags": "batch+lazy", "trace": [["get1,get6", 65]], "passed": 1, "tokens": 65, "calls": 1, "ms": 239.964}
+{"kind": "retry", "i": 9, "flags": "switch", "trace": [["NONE", 35], ["309", 40]], "passed": 1, "tokens": 75, "calls": 2, "ms": 359.004}
+{"kind": "history", "i": 3, "flags": "save+mask", "trace": [["303", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 155.927}
+{"kind": "history", "i": 6, "flags": "mask+save", "trace": [["NONE", 38]], "passed": 0, "tokens": 38, "calls": 1, "ms": 170.527}
+{"kind": "retry", "i": 6, "flags": "switch", "trace": [["NONE", 35], ["NONE", 35], ["306", 40]], "passed": 1, "tokens": 110, "calls": 3, "ms": 462.059}
+{"kind": "history", "i": 10, "flags": "mask+save", "trace": [["NONE", 38]], "passed": 0, "tokens": 38, "calls": 1, "ms": 168.815}
+{"kind": "edit", "i": 8, "flags": "self", "trace": [["RATE", 62], ["FEE", 65], ["2*x+7", 63]], "passed": 1, "tokens": 190, "calls": 3, "ms": 726.507}
+{"kind": "history", "i": 7, "flags": "save+mask", "trace": [["307", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 157.542}
+{"kind": "edit", "i": 2, "flags": "self", "trace": [["RATE", 62], ["FEE", 65], ["4*x+5", 63]], "passed": 1, "tokens": 190, "calls": 3, "ms": 737.424}
+{"kind": "tools", "i": 5, "flags": "lazy", "trace": [["get5", 53], ["get10", 57]], "passed": 1, "tokens": 110, "calls": 2, "ms": 422.904}
+{"kind": "history", "i": 5, "flags": "raw", "trace": [["NONE", 520]], "passed": 0, "tokens": 520, "calls": 1, "ms": 326.794}
+{"kind": "history", "i": 2, "flags": "save+mask", "trace": [["302", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 190.465}
+{"kind": "retry", "i": 7, "flags": "switch", "trace": [["NONE", 35], ["307", 40]], "passed": 1, "tokens": 75, "calls": 2, "ms": 315.018}
+{"kind": "history", "i": 7, "flags": "save", "trace": [["307", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 157.2}
+{"kind": "tools", "i": 2, "flags": "batch", "trace": [["get2,get7", 132]], "passed": 1, "tokens": 132, "calls": 1, "ms": 212.368}
+{"kind": "history", "i": 1, "flags": "mask", "trace": [["NONE", 37]], "passed": 0, "tokens": 37, "calls": 1, "ms": 142.496}
+{"kind": "edit", "i": 6, "flags": "deps", "trace": [["4*x+6", 63]], "passed": 1, "tokens": 63, "calls": 1, "ms": 315.968}
+{"kind": "edit", "i": 8, "flags": "whole", "trace": [["2*x+7", 379]], "passed": 1, "tokens": 379, "calls": 1, "ms": 246.518}
+{"kind": "history", "i": 10, "flags": "raw", "trace": [["310", 522]], "passed": 1, "tokens": 522, "calls": 1, "ms": 249.502}
+{"kind": "edit", "i": 3, "flags": "partial", "trace": [["RATE", 66], ["FEE", 69], ["5*x+5", 67]], "passed": 1, "tokens": 202, "calls": 3, "ms": 745.85}
+{"kind": "history", "i": 7, "flags": "raw", "trace": [["307", 522]], "passed": 1, "tokens": 522, "calls": 1, "ms": 231.328}
+{"kind": "tools", "i": 10, "flags": "lazy", "trace": [["get10", 57], ["get3", 53]], "passed": 1, "tokens": 110, "calls": 2, "ms": 449.374}
+{"kind": "retry", "i": 2, "flags": "switch", "trace": [["NONE", 35], ["NONE", 35], ["302", 40]], "passed": 1, "tokens": 110, "calls": 3, "ms": 464.598}
+{"kind": "edit", "i": 7, "flags": "deps", "trace": [["5*x+6", 63]], "passed": 1, "tokens": 63, "calls": 1, "ms": 314.515}
+{"kind": "edit", "i": 6, "flags": "whole", "trace": [["4*x+6", 379]], "passed": 1, "tokens": 379, "calls": 1, "ms": 298.127}
+{"kind": "tools", "i": 8, "flags": "lazy", "trace": [["get8", 53], ["get1", 53]], "passed": 1, "tokens": 106, "calls": 2, "ms": 422.26}
+{"kind": "retry", "i": 2, "flags": "fixed", "trace": [["NONE", 35], ["302", 40]], "passed": 1, "tokens": 75, "calls": 2, "ms": 305.984}
+{"kind": "tools", "i": 6, "flags": "raw", "trace": [["get6", 127], ["get11", 129]], "passed": 1, "tokens": 256, "calls": 2, "ms": 411.795}
+{"kind": "tools", "i": 3, "flags": "lazy", "trace": [["get3", 55], ["get8", 55]], "passed": 1, "tokens": 110, "calls": 2, "ms": 427.93}
+{"kind": "tools", "i": 0, "flags": "raw", "trace": [["get0", 127], ["get5", 127]], "passed": 1, "tokens": 254, "calls": 2, "ms": 373.22}
+{"kind": "tools", "i": 4, "flags": "raw", "trace": [["get4", 127], ["get9", 127]], "passed": 1, "tokens": 254, "calls": 2, "ms": 365.376}
+{"kind": "retry", "i": 1, "flags": "switch", "trace": [["NONE", 35], ["301", 40]], "passed": 1, "tokens": 75, "calls": 2, "ms": 294.292}
+{"kind": "tools", "i": 7, "flags": "lazy", "trace": [["get7", 53], ["get0", 53]], "passed": 1, "tokens": 106, "calls": 2, "ms": 475.319}
+{"kind": "history", "i": 1, "flags": "mask+save", "trace": [["NONE", 38]], "passed": 0, "tokens": 38, "calls": 1, "ms": 142.789}
+{"kind": "edit", "i": 11, "flags": "whole", "trace": [["5*x+7", 379]], "passed": 1, "tokens": 379, "calls": 1, "ms": 294.971}
+{"kind": "edit", "i": 11, "flags": "self", "trace": [["RATE", 62], ["FEE", 65], ["5*x+7", 63]], "passed": 1, "tokens": 190, "calls": 3, "ms": 742.145}
+{"kind": "tools", "i": 9, "flags": "raw", "trace": [["get9", 127], ["get2", 127]], "passed": 1, "tokens": 254, "calls": 2, "ms": 368.374}
+{"kind": "history", "i": 2, "flags": "mask+save", "trace": [["NONE", 38]], "passed": 0, "tokens": 38, "calls": 1, "ms": 142.405}
+{"kind": "tools", "i": 5, "flags": "batch", "trace": [["get5,get10", 134]], "passed": 1, "tokens": 134, "calls": 1, "ms": 245.428}
+{"kind": "history", "i": 3, "flags": "save", "trace": [["303", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 155.727}
+{"kind": "history", "i": 0, "flags": "save+mask", "trace": [["300", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 179.158}
+{"kind": "retry", "i": 3, "flags": "fixed", "trace": [["NONE", 35], ["NONE", 35], ["NONE", 35]], "passed": 0, "tokens": 105, "calls": 3, "ms": 445.174}
+{"kind": "tools", "i": 3, "flags": "batch+lazy", "trace": [["get3,get8", 67]], "passed": 1, "tokens": 67, "calls": 1, "ms": 280.822}
+{"kind": "tools", "i": 1, "flags": "lazy", "trace": [["get1", 53], ["get6", 53]], "passed": 1, "tokens": 106, "calls": 2, "ms": 393.413}
+{"kind": "tools", "i": 10, "flags": "batch", "trace": [["get10,get3", 134]], "passed": 1, "tokens": 134, "calls": 1, "ms": 249.051}
+{"kind": "edit", "i": 5, "flags": "whole", "trace": [["3*x+6", 379]], "passed": 1, "tokens": 379, "calls": 1, "ms": 326.694}
+{"kind": "edit", "i": 10, "flags": "deps", "trace": [["4*x+7", 63]], "passed": 1, "tokens": 63, "calls": 1, "ms": 343.765}
+{"kind": "history", "i": 11, "flags": "mask+save", "trace": [["NONE", 38]], "passed": 0, "tokens": 38, "calls": 1, "ms": 174.906}
+{"kind": "tools", "i": 0, "flags": "batch", "trace": [["get0,get5", 132]], "passed": 1, "tokens": 132, "calls": 1, "ms": 262.897}
+{"kind": "edit", "i": 1, "flags": "deps", "trace": [["3*x+5", 63]], "passed": 1, "tokens": 63, "calls": 1, "ms": 334.159}
+{"kind": "history", "i": 0, "flags": "mask", "trace": [["NONE", 37]], "passed": 0, "tokens": 37, "calls": 1, "ms": 164.64}
+{"kind": "tools", "i": 2, "flags": "lazy", "trace": [["get2", 55], ["get7", 55]], "passed": 1, "tokens": 110, "calls": 2, "ms": 411.914}
+{"kind": "retry", "i": 10, "flags": "switch", "trace": [["NONE", 35], ["NONE", 35], ["310", 40]], "passed": 1, "tokens": 110, "calls": 3, "ms": 466.068}
+{"kind": "retry", "i": 11, "flags": "fixed", "trace": [["NONE", 35], ["NONE", 35], ["NONE", 35]], "passed": 0, "tokens": 105, "calls": 3, "ms": 527.968}
+{"kind": "history", "i": 11, "flags": "save", "trace": [["311", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 198.131}
+{"kind": "edit", "i": 4, "flags": "self", "trace": [["RATE", 62], ["FEE", 65], ["2*x+6", 63]], "passed": 1, "tokens": 190, "calls": 3, "ms": 796.908}
+{"kind": "edit", "i": 3, "flags": "self", "trace": [["RATE", 62], ["FEE", 65], ["5*x+5", 63]], "passed": 1, "tokens": 190, "calls": 3, "ms": 790.31}
+{"kind": "retry", "i": 0, "flags": "switch", "trace": [["NONE", 35], ["NONE", 35], ["NONE", 38]], "passed": 0, "tokens": 108, "calls": 3, "ms": 517.175}
+{"kind": "history", "i": 7, "flags": "mask+save", "trace": [["NONE", 38]], "passed": 0, "tokens": 38, "calls": 1, "ms": 160.749}
+{"kind": "retry", "i": 5, "flags": "fixed", "trace": [["NONE", 35], ["NONE", 35], ["NONE", 35]], "passed": 0, "tokens": 105, "calls": 3, "ms": 452.598}
+{"kind": "history", "i": 1, "flags": "save", "trace": [["301", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 161.769}
+{"kind": "tools", "i": 0, "flags": "lazy", "trace": [["get0", 53], ["get5", 53]], "passed": 1, "tokens": 106, "calls": 2, "ms": 465.747}
+{"kind": "tools", "i": 8, "flags": "batch", "trace": [["get8,get1", 132]], "passed": 1, "tokens": 132, "calls": 1, "ms": 247.026}
+{"kind": "history", "i": 6, "flags": "mask", "trace": [["NONE", 37]], "passed": 0, "tokens": 37, "calls": 1, "ms": 141.285}
+{"kind": "history", "i": 9, "flags": "raw", "trace": [["NONE", 520]], "passed": 0, "tokens": 520, "calls": 1, "ms": 342.316}
+{"kind": "history", "i": 4, "flags": "mask+save", "trace": [["NONE", 38]], "passed": 0, "tokens": 38, "calls": 1, "ms": 155.79}
+{"kind": "edit", "i": 0, "flags": "self", "trace": [["RATE", 62], ["FEE", 65], ["2*x+5", 63]], "passed": 1, "tokens": 190, "calls": 3, "ms": 683.022}
+{"kind": "history", "i": 1, "flags": "save+mask", "trace": [["301", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 162.162}
+{"kind": "tools", "i": 3, "flags": "batch", "trace": [["get3,get8", 132]], "passed": 1, "tokens": 132, "calls": 1, "ms": 202.068}
+{"kind": "history", "i": 3, "flags": "raw", "trace": [["303", 522]], "passed": 1, "tokens": 522, "calls": 1, "ms": 263.012}
+{"kind": "retry", "i": 6, "flags": "fixed", "trace": [["NONE", 35], ["306", 40]], "passed": 1, "tokens": 75, "calls": 2, "ms": 318.373}
+{"kind": "edit", "i": 4, "flags": "deps", "trace": [["2*x+6", 63]], "passed": 1, "tokens": 63, "calls": 1, "ms": 282.098}
+{"kind": "history", "i": 0, "flags": "save", "trace": [["300", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 140.184}
+{"kind": "history", "i": 4, "flags": "save", "trace": [["304", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 137.605}
+{"kind": "edit", "i": 9, "flags": "whole", "trace": [["3*x+7", 379]], "passed": 1, "tokens": 379, "calls": 1, "ms": 302.643}
+{"kind": "history", "i": 4, "flags": "raw", "trace": [["304", 522]], "passed": 1, "tokens": 522, "calls": 1, "ms": 218.132}
+{"kind": "edit", "i": 11, "flags": "partial", "trace": [["RATE", 66], ["FEE", 69], ["5*x+7", 67]], "passed": 1, "tokens": 202, "calls": 3, "ms": 727.123}
+{"kind": "retry", "i": 8, "flags": "switch", "trace": [["NONE", 35], ["NONE", 35], ["308", 40]], "passed": 1, "tokens": 110, "calls": 3, "ms": 464.282}
+{"kind": "history", "i": 11, "flags": "save+mask", "trace": [["311", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 139.617}
+{"kind": "retry", "i": 4, "flags": "fixed", "trace": [["NONE", 35], ["NONE", 38], ["NONE", 38]], "passed": 0, "tokens": 111, "calls": 3, "ms": 452.867}
+{"kind": "retry", "i": 10, "flags": "fixed", "trace": [["NONE", 35], ["310", 40]], "passed": 1, "tokens": 75, "calls": 2, "ms": 293.904}
+{"kind": "tools", "i": 5, "flags": "raw", "trace": [["get5", 127], ["get10", 129]], "passed": 1, "tokens": 256, "calls": 2, "ms": 319.983}
+{"kind": "edit", "i": 6, "flags": "partial", "trace": [["RATE", 66], ["FEE", 69], ["4*x+6", 67]], "passed": 1, "tokens": 202, "calls": 3, "ms": 805.178}
+{"kind": "history", "i": 9, "flags": "save+mask", "trace": [["309", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 167.941}
+{"kind": "retry", "i": 0, "flags": "fixed", "trace": [["NONE", 35], ["NONE", 38], ["NONE", 38]], "passed": 0, "tokens": 111, "calls": 3, "ms": 581.724}
+{"kind": "tools", "i": 6, "flags": "batch+lazy", "trace": [["get6,get11", 69]], "passed": 1, "tokens": 69, "calls": 1, "ms": 228.174}
+{"kind": "edit", "i": 0, "flags": "deps", "trace": [["2*x+5", 63]], "passed": 1, "tokens": 63, "calls": 1, "ms": 356.195}
+{"kind": "edit", "i": 8, "flags": "partial", "trace": [["RATE", 66], ["FEE", 69], ["2*x+7", 67]], "passed": 1, "tokens": 202, "calls": 3, "ms": 722.765}
+{"kind": "history", "i": 11, "flags": "raw", "trace": [["311", 522]], "passed": 1, "tokens": 522, "calls": 1, "ms": 217.786}
+{"kind": "retry", "i": 1, "flags": "fixed", "trace": [["NONE", 35], ["NONE", 35], ["NONE", 35]], "passed": 0, "tokens": 105, "calls": 3, "ms": 399.333}
+{"kind": "history", "i": 5, "flags": "mask", "trace": [["NONE", 37]], "passed": 0, "tokens": 37, "calls": 1, "ms": 142.407}
+{"kind": "edit", "i": 10, "flags": "partial", "trace": [["RATE", 66], ["FEE", 69], ["4*x+7", 67]], "passed": 1, "tokens": 202, "calls": 3, "ms": 790.062}
+{"kind": "tools", "i": 2, "flags": "raw", "trace": [["get2", 127], ["get7", 127]], "passed": 1, "tokens": 254, "calls": 2, "ms": 313.277}
+{"kind": "tools", "i": 7, "flags": "batch+lazy", "trace": [["get7,get0", 65]], "passed": 1, "tokens": 65, "calls": 1, "ms": 213.967}
+{"kind": "tools", "i": 11, "flags": "lazy", "trace": [["get11", 57], ["get4", 53]], "passed": 1, "tokens": 110, "calls": 2, "ms": 446.734}
+{"kind": "history", "i": 2, "flags": "mask", "trace": [["NONE", 37]], "passed": 0, "tokens": 37, "calls": 1, "ms": 129.094}
+{"kind": "retry", "i": 5, "flags": "switch", "trace": [["NONE", 35], ["305", 40]], "passed": 1, "tokens": 75, "calls": 2, "ms": 291.197}
+{"kind": "history", "i": 3, "flags": "mask", "trace": [["NONE", 37]], "passed": 0, "tokens": 37, "calls": 1, "ms": 130.399}
+{"kind": "retry", "i": 8, "flags": "fixed", "trace": [["NONE", 35], ["308", 40]], "passed": 1, "tokens": 75, "calls": 2, "ms": 333.744}
+{"kind": "tools", "i": 8, "flags": "batch+lazy", "trace": [["get1,get6", 65]], "passed": 0, "tokens": 65, "calls": 1, "ms": 266.18}
+{"kind": "edit", "i": 9, "flags": "partial", "trace": [["RATE", 66], ["FEE", 69], ["3*x+7", 67]], "passed": 1, "tokens": 202, "calls": 3, "ms": 774.53}
+{"kind": "tools", "i": 4, "flags": "lazy", "trace": [["get4", 53], ["get9", 53]], "passed": 1, "tokens": 106, "calls": 2, "ms": 426.829}
+{"kind": "edit", "i": 4, "flags": "partial", "trace": [["RATE", 66], ["FEE", 69], ["2*x+6", 67]], "passed": 1, "tokens": 202, "calls": 3, "ms": 714.549}
+{"kind": "history", "i": 10, "flags": "save+mask", "trace": [["310", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 157.817}
+{"kind": "history", "i": 11, "flags": "mask", "trace": [["NONE", 37]], "passed": 0, "tokens": 37, "calls": 1, "ms": 145.96}
+{"kind": "edit", "i": 10, "flags": "self", "trace": [["RATE", 62], ["FEE", 65], ["4*x+7", 63]], "passed": 1, "tokens": 190, "calls": 3, "ms": 734.258}
+{"kind": "edit", "i": 1, "flags": "whole", "trace": [["3*x+5", 379]], "passed": 1, "tokens": 379, "calls": 1, "ms": 333.813}
+{"kind": "retry", "i": 11, "flags": "switch", "trace": [["NONE", 35], ["311", 40]], "passed": 1, "tokens": 75, "calls": 2, "ms": 273.975}
+{"kind": "tools", "i": 4, "flags": "batch+lazy", "trace": [["get4,get9", 65]], "passed": 1, "tokens": 65, "calls": 1, "ms": 245.314}
+{"kind": "retry", "i": 9, "flags": "fixed", "trace": [["NONE", 35], ["NONE", 35], ["NONE", 35]], "passed": 0, "tokens": 105, "calls": 3, "ms": 431.908}
+{"kind": "history", "i": 3, "flags": "mask+save", "trace": [["NONE", 38]], "passed": 0, "tokens": 38, "calls": 1, "ms": 147.767}
+{"kind": "edit", "i": 8, "flags": "deps", "trace": [["2*x+7", 63]], "passed": 1, "tokens": 63, "calls": 1, "ms": 335.644}
+{"kind": "history", "i": 7, "flags": "mask", "trace": [["NONE", 37]], "passed": 0, "tokens": 37, "calls": 1, "ms": 153.083}
+{"kind": "edit", "i": 2, "flags": "whole", "trace": [["4*x+5", 379]], "passed": 1, "tokens": 379, "calls": 1, "ms": 284.711}
+{"kind": "edit", "i": 1, "flags": "partial", "trace": [["RATE", 66], ["FEE", 69], ["3*x+5", 67]], "passed": 1, "tokens": 202, "calls": 3, "ms": 679.999}
+{"kind": "history", "i": 8, "flags": "raw", "trace": [["308", 522]], "passed": 1, "tokens": 522, "calls": 1, "ms": 250.65}
+{"kind": "edit", "i": 5, "flags": "partial", "trace": [["RATE", 66], ["FEE", 69], ["3*x+6", 67]], "passed": 1, "tokens": 202, "calls": 3, "ms": 752.301}
+{"kind": "edit", "i": 2, "flags": "partial", "trace": [["RATE", 66], ["FEE", 69], ["4*x+5", 67]], "passed": 1, "tokens": 202, "calls": 3, "ms": 808.6}
+{"kind": "edit", "i": 3, "flags": "whole", "trace": [["5*x+5", 379]], "passed": 1, "tokens": 379, "calls": 1, "ms": 237.904}
+{"kind": "history", "i": 5, "flags": "mask+save", "trace": [["NONE", 38]], "passed": 0, "tokens": 38, "calls": 1, "ms": 154.42}
+{"kind": "edit", "i": 0, "flags": "whole", "trace": [["2*x+5", 379]], "passed": 1, "tokens": 379, "calls": 1, "ms": 306.635}
+{"kind": "history", "i": 6, "flags": "save+mask", "trace": [["NONE", 41]], "passed": 0, "tokens": 41, "calls": 1, "ms": 143.511}
+{"kind": "retry", "i": 7, "flags": "fixed", "trace": [["NONE", 35], ["NONE", 35], ["NONE", 35]], "passed": 0, "tokens": 105, "calls": 3, "ms": 451.147}
+{"kind": "history", "i": 8, "flags": "save", "trace": [["308", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 177.332}
+{"kind": "history", "i": 0, "flags": "raw", "trace": [["300", 522]], "passed": 1, "tokens": 522, "calls": 1, "ms": 310.638}
+{"kind": "edit", "i": 7, "flags": "self", "trace": [["RATE", 62], ["FEE", 65], ["5*x+6", 63]], "passed": 1, "tokens": 190, "calls": 3, "ms": 698.377}
+{"kind": "tools", "i": 1, "flags": "raw", "trace": [["get1", 127], ["get6", 127]], "passed": 1, "tokens": 254, "calls": 2, "ms": 410.774}
+{"kind": "history", "i": 6, "flags": "raw", "trace": [["306", 522]], "passed": 1, "tokens": 522, "calls": 1, "ms": 241.97}
+{"kind": "tools", "i": 9, "flags": "batch", "trace": [["get9,get2", 132]], "passed": 1, "tokens": 132, "calls": 1, "ms": 241.515}
+{"kind": "history", "i": 2, "flags": "save", "trace": [["302", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 166.952}
+{"kind": "tools", "i": 11, "flags": "raw", "trace": [["get11", 129], ["get4", 127]], "passed": 1, "tokens": 256, "calls": 2, "ms": 460.858}
+{"kind": "edit", "i": 5, "flags": "self", "trace": [["RATE", 62], ["FEE", 65], ["3*x+6", 63]], "passed": 1, "tokens": 190, "calls": 3, "ms": 771.733}
+{"kind": "history", "i": 8, "flags": "save+mask", "trace": [["308", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 156.682}
+{"kind": "tools", "i": 0, "flags": "batch+lazy", "trace": [["get0,get5", 65]], "passed": 1, "tokens": 65, "calls": 1, "ms": 255.151}
+{"kind": "edit", "i": 6, "flags": "self", "trace": [["RATE", 62], ["FEE", 65], ["4*x+6", 63]], "passed": 1, "tokens": 190, "calls": 3, "ms": 789.921}
+{"kind": "history", "i": 9, "flags": "mask+save", "trace": [["NONE", 38]], "passed": 0, "tokens": 38, "calls": 1, "ms": 167.271}
+{"kind": "edit", "i": 11, "flags": "deps", "trace": [["5*x+7", 63]], "passed": 1, "tokens": 63, "calls": 1, "ms": 258.135}
+{"kind": "tools", "i": 9, "flags": "lazy", "trace": [["get9", 53], ["get2", 53]], "passed": 1, "tokens": 106, "calls": 2, "ms": 460.893}
+{"kind": "history", "i": 1, "flags": "raw", "trace": [["301", 522]], "passed": 1, "tokens": 522, "calls": 1, "ms": 278.511}
+{"kind": "history", "i": 10, "flags": "save", "trace": [["310", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 162.797}
+{"kind": "history", "i": 9, "flags": "mask", "trace": [["NONE", 37]], "passed": 0, "tokens": 37, "calls": 1, "ms": 160.002}
+{"kind": "edit", "i": 2, "flags": "deps", "trace": [["4*x+5", 63]], "passed": 1, "tokens": 63, "calls": 1, "ms": 338.121}
+{"kind": "edit", "i": 5, "flags": "deps", "trace": [["3*x+6", 63]], "passed": 1, "tokens": 63, "calls": 1, "ms": 315.923}
+{"kind": "edit", "i": 3, "flags": "deps", "trace": [["5*x+5", 63]], "passed": 1, "tokens": 63, "calls": 1, "ms": 237.412}
+{"kind": "history", "i": 6, "flags": "save", "trace": [["NONE", 41]], "passed": 0, "tokens": 41, "calls": 1, "ms": 179.054}
+{"kind": "edit", "i": 4, "flags": "whole", "trace": [["2*x+6", 379]], "passed": 1, "tokens": 379, "calls": 1, "ms": 326.103}
+{"kind": "tools", "i": 10, "flags": "batch+lazy", "trace": [["get3,get8", 68]], "passed": 0, "tokens": 68, "calls": 1, "ms": 290.427}
+{"kind": "edit", "i": 7, "flags": "partial", "trace": [["RATE", 66], ["FEE", 69], ["5*x+6", 67]], "passed": 1, "tokens": 202, "calls": 3, "ms": 761.818}
+{"kind": "tools", "i": 6, "flags": "batch", "trace": [["get6,get11", 134]], "passed": 1, "tokens": 134, "calls": 1, "ms": 236.788}
+{"kind": "history", "i": 5, "flags": "save", "trace": [["305", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 168.245}
+{"kind": "edit", "i": 0, "flags": "partial", "trace": [["RATE", 66], ["FEE", 69], ["2*x+5", 67]], "passed": 1, "tokens": 202, "calls": 3, "ms": 773.493}
+{"kind": "tools", "i": 9, "flags": "batch+lazy", "trace": [["get2,get7", 65]], "passed": 0, "tokens": 65, "calls": 1, "ms": 251.881}
+{"kind": "edit", "i": 9, "flags": "self", "trace": [["RATE", 62], ["FEE", 65], ["3*x+7", 63]], "passed": 1, "tokens": 190, "calls": 3, "ms": 757.363}
+{"kind": "history", "i": 2, "flags": "raw", "trace": [["302", 522]], "passed": 1, "tokens": 522, "calls": 1, "ms": 322.94}
+{"kind": "tools", "i": 10, "flags": "raw", "trace": [["get10", 129], ["get3", 127]], "passed": 1, "tokens": 256, "calls": 2, "ms": 353.38}
+{"kind": "tools", "i": 2, "flags": "batch+lazy", "trace": [["get2,get7", 67]], "passed": 1, "tokens": 67, "calls": 1, "ms": 210.532}
+{"kind": "tools", "i": 6, "flags": "lazy", "trace": [["get6", 53], ["get11", 57]], "passed": 1, "tokens": 110, "calls": 2, "ms": 453.673}
+{"kind": "history", "i": 0, "flags": "mask+save", "trace": [["NONE", 38]], "passed": 0, "tokens": 38, "calls": 1, "ms": 144.934}
+{"kind": "edit", "i": 7, "flags": "whole", "trace": [["5*x+6", 379]], "passed": 1, "tokens": 379, "calls": 1, "ms": 275.431}
+{"kind": "history", "i": 8, "flags": "mask+save", "trace": [["NONE", 38]], "passed": 0, "tokens": 38, "calls": 1, "ms": 139.26}
+{"kind": "history", "i": 8, "flags": "mask", "trace": [["NONE", 37]], "passed": 0, "tokens": 37, "calls": 1, "ms": 145.348}
+{"kind": "tools", "i": 4, "flags": "batch", "trace": [["get4,get9", 132]], "passed": 1, "tokens": 132, "calls": 1, "ms": 222.774}
+{"kind": "tools", "i": 11, "flags": "batch+lazy", "trace": [["get4,get9", 68]], "passed": 0, "tokens": 68, "calls": 1, "ms": 285.916}
+{"kind": "history", "i": 5, "flags": "save+mask", "trace": [["305", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 148.092}
+{"kind": "tools", "i": 7, "flags": "batch", "trace": [["get7,get0", 132]], "passed": 1, "tokens": 132, "calls": 1, "ms": 212.127}
+{"kind": "history", "i": 10, "flags": "mask", "trace": [["NONE", 37]], "passed": 0, "tokens": 37, "calls": 1, "ms": 167.334}
+{"kind": "history", "i": 4, "flags": "mask", "trace": [["NONE", 37]], "passed": 0, "tokens": 37, "calls": 1, "ms": 147.445}
+{"kind": "edit", "i": 9, "flags": "deps", "trace": [["3*x+7", 63]], "passed": 1, "tokens": 63, "calls": 1, "ms": 310.064}
+{"kind": "history", "i": 9, "flags": "save", "trace": [["309", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 150.388}
+{"kind": "edit", "i": 1, "flags": "self", "trace": [["RATE", 62], ["FEE", 65], ["3*x+5", 63]], "passed": 1, "tokens": 190, "calls": 3, "ms": 652.773}
+{"kind": "history", "i": 4, "flags": "save+mask", "trace": [["304", 43]], "passed": 1, "tokens": 43, "calls": 1, "ms": 137.821}
+{"kind": "tools", "i": 1, "flags": "batch", "trace": [["get1,get6", 132]], "passed": 1, "tokens": 132, "calls": 1, "ms": 254.629}
+{"kind": "retry", "i": 3, "flags": "switch", "trace": [["NONE", 35], ["NONE", 38], ["NONE", 35]], "passed": 0, "tokens": 108, "calls": 3, "ms": 482.26}
+{"kind": "retry", "i": 4, "flags": "switch", "trace": [["NONE", 35], ["NONE", 35], ["NONE", 38]], "passed": 0, "tokens": 108, "calls": 3, "ms": 383.379}
+{"kind": "tools", "i": 11, "flags": "batch", "trace": [["get11,get4", 134]], "passed": 1, "tokens": 134, "calls": 1, "ms": 232.103}
+{"kind": "edit", "i": 10, "flags": "whole", "trace": [["4*x+7", 379]], "passed": 1, "tokens": 379, "calls": 1, "ms": 347.159}
+{"kind": "tools", "i": 8, "flags": "raw", "trace": [["get8", 127], ["get1", 127]], "passed": 1, "tokens": 254, "calls": 2, "ms": 330.937}
+{"kind": "tools", "i": 3, "flags": "raw", "trace": [["get3", 127], ["get8", 127]], "passed": 1, "tokens": 254, "calls": 2, "ms": 316.551}
+{"kind": "tools", "i": 5, "flags": "batch+lazy", "trace": [["get5,get10", 69]], "passed": 1, "tokens": 69, "calls": 1, "ms": 211.92}
+{"kind": "tools", "i": 7, "flags": "raw", "trace": [["get7", 127], ["get0", 127]], "passed": 1, "tokens": 254, "calls": 2, "ms": 317.578}
