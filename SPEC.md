@@ -84,3 +84,5 @@ The exploratory lab reports local model tokens, latency and held-out patch selec
 The exploratory stack study reports paired local model trials separately from CPU measurements and routing replays.
 
 The efficiency lab compares optional reads and automatic context against matched controls. External retrieval scoring uses public fixture exports, not automatic uploads.
+
+The lab compares local lexical, vector and hybrid ranking separately from downstream model behavior.

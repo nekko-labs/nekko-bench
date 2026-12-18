@@ -76,3 +76,5 @@ Same Qwen3 runtime as repairs-v1, temperature zero, seed by case, order seed 39,
 [04: Five functions through the native loop](native.md)
 
 [Optional tool selection, indexed context and Moss comparison protocol](autonomy.md)
+
+[Local hybrid vs dense, lexical and forced retrieval](hybrid.md)

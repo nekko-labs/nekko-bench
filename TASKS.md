@@ -85,3 +85,5 @@ owner: Philip
 - [x] #4: publish local synthetic stack study and limitations in efficiency/studies/stack (2026-12-18).
 
 - [x] #4: optional reads, automatic retrieval and external scoring protocol; see efficiency/autonomy.md.
+
+- [x] #4: local retrieval and Q3 comparison; see efficiency/hybrid.md.
