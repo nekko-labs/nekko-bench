@@ -45,3 +45,16 @@ Both preview arms reread only changed results with visible diagnostic markers. T
 [Live repair selection: three paired cohorts](studies/repairs-v1/README.md)
 
 [Stack study: measurements and outstanding validation by ID](studies/stack/README.md)
+
+## 04: real source restoration
+
+Bench c8fcc11, Qwen3 runtime from repairs-v1. Remove one return line at each of 12 positions in check_results.py and conditions.py. Compare file vs enclosing function, three seeds at temperature zero (repeats, not independent). AST equality to the original statement, no generated code execution. This strict grade can reject valid alternatives. Absolute line numbers require the pinned source revision.
+
+|Instructions|Context|Mean tokens|Mean ms|Recovered|
+|---|---|---:|---:|---:|
+|Last|file|2892.42|348.75|0/36|
+|Last|function|315.50|78.71|24/36|
+|First|file|2892.00|348.79|0/36|
+|First|function|315.08|80.03|21/36|
+
+No output reached 100 tokens. Whole-file answers included assignments and bare expressions rather than return statements. Retest with behavioral tests and other models. Run source_trials.py with no arguments and with --front in an empty output location (move published source_rows.jsonl and source_front.jsonl aside in a disposable worktree). Use compare.py separately per file. Test fixture outputs are data only.
