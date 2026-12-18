@@ -27,7 +27,26 @@
 |Dense|Intent|19|188|249|
 |Hybrid|Intent|14|264|265|
 
-Better first-hit retrieval did not beat required reads on this model. Do not change defaults. Q4 with optional reads remains a separate comparison pending available VRAM.
+Better first-hit retrieval did not beat required reads on this model. Do not change defaults.
+
+## Qwen4: paired comparison with the previous leader
+
+Bench f11e3c6, Windows RTX 5090, [native loop and runtime](native.md), 480 decisions. Each row uses 48 questions. Named queries include the function name; intent retrieval uses five repeated descriptions, while the model sees the actual function call in both modes. Choice allows one follow-up read. Gains and losses count individual answers relative to FTS5 plus choice within each mode. Mean tokens include follow-ups. Mean wall milliseconds exclude retrieval because the runner replays saved hits.
+
+|Mode|Policy|Correct|Reads|Gains|Losses|Tokens|ms|
+|---|---|---:|---:|---:|---:|---:|---:|
+|named|fts|40|0|1|5|241.9|250.1|
+|named|dense|37|0|1|8|134.3|230.8|
+|named|hybrid|41|0|1|4|159.8|241.4|
+|named|fts_choice|44|29|0|0|973.0|476.8|
+|named|hybrid_choice|44|30|0|0|702.3|450.8|
+|intent|fts|16|0|2|23|730.1|325.8|
+|intent|dense|37|0|6|6|209.0|235.1|
+|intent|hybrid|27|0|4|14|290.3|240.2|
+|intent|fts_choice|37|44|0|0|4293.9|934.2|
+|intent|hybrid_choice|33|41|2|6|2578.7|709.8|
+
+For named calls hybrid plus choice produced identical pass/fail outcomes with 27.8% fewer tokens. This path uses exact lookup, not embedding fusion. For intent queries it gained two and lost six answers. Dense alone tied FTS5 plus choice on total correct with six gains and six losses, using 95.1% fewer tokens. Do not enable universal fusion. Retest exact-first routing and dense search with optional reads on unseen descriptions. Regenerate the table with python hybrid_report.py.
 
 ## Reproduce
 

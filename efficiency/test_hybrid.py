@@ -2,6 +2,7 @@ import json
 import unittest
 from pathlib import Path
 from hybrid_loop import jobs
+from hybrid_report import summarize
 from retrieval_eval import pairs
 from autonomy import DOCS, lookup
 
@@ -31,3 +32,18 @@ class Hybrid(unittest.TestCase):
                                  (method,mode,hit,str(i),arm))
                 self.assertEqual(row['metrics']['passed'],row['answer']==expected)
                 self.assertEqual(row['metrics']['tokens'],row['initial']+row['followup'])
+
+    def test_q4_pairs(self):
+        rows = list(map(json.loads, (ROOT/'hybrid-q4.jsonl').read_text().splitlines()))
+        self.assertEqual(len(rows), 480)
+        self.assertEqual(len(list(summarize(rows))), 10)
+        for row in rows:
+            m = row['metrics']
+            read = row['first'] in ('FILE', 'DEPS', 'SYMBOL')
+            self.assertEqual(m['calls'], 1 + read)
+            self.assertEqual(m['reads'], int(read))
+            self.assertEqual(row['followup'] > 0, read)
+            if read:
+                self.assertIn('choice', row['stack'])
+            else:
+                self.assertEqual(row['first'], row['answer'])
