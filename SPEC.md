@@ -80,3 +80,5 @@ Contributors compare individual and stacked techniques against the same workload
 Offline evidence trials compare raw, preview, lookup and combined policies including simulated follow-up calls and character costs, separate from model measurements.
 
 The exploratory lab reports local model tokens, latency and held-out patch selection grades separately from offline estimates.
+
+The exploratory stack study reports paired local model trials separately from CPU measurements and routing replays.

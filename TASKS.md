@@ -81,3 +81,5 @@ owner: Philip
 - [x] Token Efficiency #4: replay retrieval cost and diagnostic context coverage (2026-12-18).
 
 - [x] Token Efficiency #4: compare live delivery strategies in efficiency/studies/repairs-v1 (2026-12-18).
+
+- [x] #4: publish local synthetic stack study and limitations in efficiency/studies/stack (2026-12-18).
