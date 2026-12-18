@@ -1,0 +1,150 @@
+{"cohort": "lookup-cpu", "case": "9", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 105100, "ms": 0.11, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "19", "stack": [], "metrics": {"bytes": 123889, "ns": 294300, "ms": 0.345, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "14", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 12500, "ms": 0.014, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "2", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 3700, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "1", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 3100, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "21", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 7800, "ms": 0.009, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "12", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2900, "ms": 0.028, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "8", "stack": ["02"], "metrics": {"bytes": 24, "ns": 300100, "ms": 0.303, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "5", "stack": ["02"], "metrics": {"bytes": 24, "ns": 290400, "ms": 0.291, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "7", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 4100, "ms": 0.005, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "15", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2700, "ms": 0.024, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "10", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2700, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "26", "stack": ["02"], "metrics": {"bytes": 24, "ns": 300700, "ms": 0.301, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "2", "stack": ["02"], "metrics": {"bytes": 24, "ns": 295200, "ms": 0.296, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "24", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3200, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "6", "stack": [], "metrics": {"bytes": 123889, "ns": 293500, "ms": 0.313, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "27", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2900, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "18", "stack": [], "metrics": {"bytes": 123889, "ns": 293600, "ms": 0.313, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "24", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2900, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "8", "stack": [], "metrics": {"bytes": 123889, "ns": 275600, "ms": 0.3, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "21", "stack": ["02"], "metrics": {"bytes": 24, "ns": 270400, "ms": 0.271, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "0", "stack": [], "metrics": {"bytes": 123889, "ns": 273000, "ms": 0.293, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "27", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 4000, "ms": 0.024, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "27", "stack": ["02"], "metrics": {"bytes": 24, "ns": 273200, "ms": 0.274, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "12", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3300, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "17", "stack": ["02"], "metrics": {"bytes": 24, "ns": 279600, "ms": 0.28, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "18", "stack": ["02"], "metrics": {"bytes": 24, "ns": 278100, "ms": 0.279, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "9", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 3000, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "24", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 3000, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "6", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 3000, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "21", "stack": [], "metrics": {"bytes": 123889, "ns": 276100, "ms": 0.296, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "2", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2800, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "22", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2800, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "7", "stack": [], "metrics": {"bytes": 123889, "ns": 284700, "ms": 0.305, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "19", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3900, "ms": 0.005, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "0", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2700, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "29", "stack": [], "metrics": {"bytes": 123889, "ns": 275000, "ms": 0.295, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "22", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2800, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "17", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2700, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "13", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2700, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "6", "stack": ["02"], "metrics": {"bytes": 24, "ns": 274400, "ms": 0.275, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "5", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2700, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "29", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2600, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "14", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2600, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "18", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2800, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "11", "stack": ["02"], "metrics": {"bytes": 24, "ns": 281800, "ms": 0.282, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "27", "stack": [], "metrics": {"bytes": 123889, "ns": 275200, "ms": 0.295, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "29", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 3200, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "23", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2800, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "2", "stack": [], "metrics": {"bytes": 123889, "ns": 277300, "ms": 0.297, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "13", "stack": ["02"], "metrics": {"bytes": 24, "ns": 281700, "ms": 0.282, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "26", "stack": [], "metrics": {"bytes": 123889, "ns": 276900, "ms": 0.297, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "7", "stack": ["02"], "metrics": {"bytes": 24, "ns": 278000, "ms": 0.278, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "4", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 3300, "ms": 0.024, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "20", "stack": [], "metrics": {"bytes": 123889, "ns": 274500, "ms": 0.299, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "11", "stack": [], "metrics": {"bytes": 123889, "ns": 275100, "ms": 0.295, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "28", "stack": ["02"], "metrics": {"bytes": 24, "ns": 272700, "ms": 0.273, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "13", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3300, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "19", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2600, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "7", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2700, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "20", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3000, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "25", "stack": ["02"], "metrics": {"bytes": 24, "ns": 275600, "ms": 0.276, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "4", "stack": ["02"], "metrics": {"bytes": 24, "ns": 279900, "ms": 0.28, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "17", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3400, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "24", "stack": [], "metrics": {"bytes": 123889, "ns": 276600, "ms": 0.297, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "23", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2900, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "24", "stack": ["02"], "metrics": {"bytes": 24, "ns": 274500, "ms": 0.275, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "13", "stack": [], "metrics": {"bytes": 123889, "ns": 312600, "ms": 0.333, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "26", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 4400, "ms": 0.005, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "0", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 3000, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "12", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2700, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "6", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2600, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "5", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2700, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "20", "stack": ["02"], "metrics": {"bytes": 24, "ns": 275800, "ms": 0.276, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "21", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2600, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "4", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2900, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "7", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2600, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "16", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2700, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "1", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2800, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "10", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2600, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "1", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2500, "ms": 0.022, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "20", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2600, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "25", "stack": [], "metrics": {"bytes": 123889, "ns": 276000, "ms": 0.383, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "15", "stack": [], "metrics": {"bytes": 123889, "ns": 286400, "ms": 0.31, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "9", "stack": [], "metrics": {"bytes": 123889, "ns": 272900, "ms": 0.292, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "11", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 15200, "ms": 0.016, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "19", "stack": ["02"], "metrics": {"bytes": 24, "ns": 276000, "ms": 0.277, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "1", "stack": ["02"], "metrics": {"bytes": 24, "ns": 269700, "ms": 0.27, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "22", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 4700, "ms": 0.023, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "28", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3300, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "16", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2600, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "14", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2600, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "13", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2600, "ms": 0.021, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "28", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2800, "ms": 0.021, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "5", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 3400, "ms": 0.021, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "20", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2600, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "6", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2500, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "3", "stack": [], "metrics": {"bytes": 123889, "ns": 269700, "ms": 0.288, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "12", "stack": ["02"], "metrics": {"bytes": 24, "ns": 274700, "ms": 0.275, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "26", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3500, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "9", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2800, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "10", "stack": [], "metrics": {"bytes": 123889, "ns": 269400, "ms": 0.288, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "0", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 4200, "ms": 0.005, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "17", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2600, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "1", "stack": [], "metrics": {"bytes": 123889, "ns": 271200, "ms": 0.289, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "23", "stack": ["02"], "metrics": {"bytes": 24, "ns": 271300, "ms": 0.272, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "3", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3100, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "9", "stack": ["02"], "metrics": {"bytes": 24, "ns": 283300, "ms": 0.284, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "10", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3100, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "3", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2600, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "11", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2500, "ms": 0.021, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "22", "stack": [], "metrics": {"bytes": 123889, "ns": 272000, "ms": 0.29, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "17", "stack": [], "metrics": {"bytes": 123889, "ns": 271200, "ms": 0.289, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "16", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3000, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "22", "stack": ["02"], "metrics": {"bytes": 24, "ns": 277100, "ms": 0.278, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "10", "stack": ["02"], "metrics": {"bytes": 24, "ns": 273400, "ms": 0.274, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "4", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 3200, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "18", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2500, "ms": 0.021, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "27", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2700, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "3", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2500, "ms": 0.021, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "28", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 3000, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "15", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 4600, "ms": 0.005, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "8", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2700, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "18", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 3100, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "0", "stack": ["02"], "metrics": {"bytes": 24, "ns": 273600, "ms": 0.274, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "19", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2600, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "16", "stack": [], "metrics": {"bytes": 123889, "ns": 279900, "ms": 0.298, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "8", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3000, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "3", "stack": ["02"], "metrics": {"bytes": 24, "ns": 273500, "ms": 0.274, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "16", "stack": ["02"], "metrics": {"bytes": 24, "ns": 271600, "ms": 0.272, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "15", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2600, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "8", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 2500, "ms": 0.021, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "21", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 2700, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "14", "stack": [], "metrics": {"bytes": 123889, "ns": 279500, "ms": 0.298, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "25", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3900, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "29", "stack": ["02"], "metrics": {"bytes": 24, "ns": 270500, "ms": 0.271, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "12", "stack": [], "metrics": {"bytes": 123889, "ns": 271700, "ms": 0.29, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "4", "stack": [], "metrics": {"bytes": 123889, "ns": 273500, "ms": 0.292, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "26", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 3000, "ms": 0.021, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "15", "stack": ["02"], "metrics": {"bytes": 24, "ns": 277300, "ms": 0.278, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "25", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 3100, "ms": 0.021, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "25", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2700, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "29", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2800, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "5", "stack": [], "metrics": {"bytes": 123889, "ns": 273500, "ms": 0.292, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "2", "stack": ["10", "02"], "metrics": {"bytes": 24, "ns": 3200, "ms": 0.004, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "28", "stack": [], "metrics": {"bytes": 123889, "ns": 271400, "ms": 0.29, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "23", "stack": [], "metrics": {"bytes": 123889, "ns": 275800, "ms": 0.294, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "23", "stack": ["10"], "metrics": {"bytes": 123889, "ns": 3200, "ms": 0.021, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "11", "stack": ["02", "10"], "metrics": {"bytes": 24, "ns": 2900, "ms": 0.003, "passed": 1}}
+{"cohort": "lookup-cpu", "case": "14", "stack": ["02"], "metrics": {"bytes": 24, "ns": 274400, "ms": 0.275, "passed": 1}}

@@ -1,0 +1,40 @@
+{"cohort": "retry-q4", "case": "2", "stack": ["03"], "metrics": {"tokens": 113, "output": 6, "calls": 3, "cached": 0, "ms": 462.126, "passed": 0}}
+{"cohort": "retry-q4", "case": "6", "stack": ["03", "17"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 397.541, "passed": 0}}
+{"cohort": "retry-q4", "case": "4", "stack": ["17", "03"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 433.641, "passed": 0}}
+{"cohort": "retry-q4", "case": "4", "stack": [], "metrics": {"tokens": 119, "output": 6, "calls": 3, "cached": 0, "ms": 412.835, "passed": 0}}
+{"cohort": "retry-q4", "case": "4", "stack": ["03", "17"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 451.906, "passed": 0}}
+{"cohort": "retry-q4", "case": "7", "stack": ["03"], "metrics": {"tokens": 105, "output": 6, "calls": 3, "cached": 0, "ms": 404.391, "passed": 0}}
+{"cohort": "retry-q4", "case": "0", "stack": ["17", "03"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 417.016, "passed": 0}}
+{"cohort": "retry-q4", "case": "2", "stack": ["17"], "metrics": {"tokens": 115, "output": 6, "calls": 3, "cached": 0, "ms": 427.107, "passed": 0}}
+{"cohort": "retry-q4", "case": "6", "stack": ["17", "03"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 420.639, "passed": 0}}
+{"cohort": "retry-q4", "case": "3", "stack": ["17", "03"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 411.088, "passed": 0}}
+{"cohort": "retry-q4", "case": "0", "stack": [], "metrics": {"tokens": 119, "output": 6, "calls": 3, "cached": 0, "ms": 426.459, "passed": 0}}
+{"cohort": "retry-q4", "case": "3", "stack": [], "metrics": {"tokens": 111, "output": 6, "calls": 3, "cached": 0, "ms": 435.529, "passed": 0}}
+{"cohort": "retry-q4", "case": "5", "stack": ["03"], "metrics": {"tokens": 105, "output": 6, "calls": 3, "cached": 0, "ms": 416.894, "passed": 0}}
+{"cohort": "retry-q4", "case": "4", "stack": ["03"], "metrics": {"tokens": 113, "output": 6, "calls": 3, "cached": 0, "ms": 405.335, "passed": 0}}
+{"cohort": "retry-q4", "case": "0", "stack": ["03"], "metrics": {"tokens": 113, "output": 6, "calls": 3, "cached": 0, "ms": 434.551, "passed": 0}}
+{"cohort": "retry-q4", "case": "2", "stack": [], "metrics": {"tokens": 119, "output": 6, "calls": 3, "cached": 0, "ms": 419.935, "passed": 0}}
+{"cohort": "retry-q4", "case": "4", "stack": ["17"], "metrics": {"tokens": 115, "output": 6, "calls": 3, "cached": 0, "ms": 487.808, "passed": 0}}
+{"cohort": "retry-q4", "case": "7", "stack": ["17", "03"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 429.597, "passed": 0}}
+{"cohort": "retry-q4", "case": "7", "stack": ["17"], "metrics": {"tokens": 115, "output": 6, "calls": 3, "cached": 0, "ms": 464.601, "passed": 0}}
+{"cohort": "retry-q4", "case": "1", "stack": [], "metrics": {"tokens": 111, "output": 6, "calls": 3, "cached": 0, "ms": 454.657, "passed": 0}}
+{"cohort": "retry-q4", "case": "2", "stack": ["03", "17"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 451.469, "passed": 0}}
+{"cohort": "retry-q4", "case": "1", "stack": ["03", "17"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 421.071, "passed": 0}}
+{"cohort": "retry-q4", "case": "5", "stack": ["17"], "metrics": {"tokens": 115, "output": 6, "calls": 3, "cached": 0, "ms": 435.663, "passed": 0}}
+{"cohort": "retry-q4", "case": "6", "stack": ["17"], "metrics": {"tokens": 115, "output": 6, "calls": 3, "cached": 0, "ms": 462.489, "passed": 0}}
+{"cohort": "retry-q4", "case": "1", "stack": ["17"], "metrics": {"tokens": 115, "output": 6, "calls": 3, "cached": 0, "ms": 435.126, "passed": 0}}
+{"cohort": "retry-q4", "case": "5", "stack": [], "metrics": {"tokens": 111, "output": 6, "calls": 3, "cached": 0, "ms": 460.363, "passed": 0}}
+{"cohort": "retry-q4", "case": "0", "stack": ["17"], "metrics": {"tokens": 115, "output": 6, "calls": 3, "cached": 0, "ms": 448.658, "passed": 0}}
+{"cohort": "retry-q4", "case": "3", "stack": ["03"], "metrics": {"tokens": 105, "output": 6, "calls": 3, "cached": 0, "ms": 420.912, "passed": 0}}
+{"cohort": "retry-q4", "case": "3", "stack": ["03", "17"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 409.017, "passed": 0}}
+{"cohort": "retry-q4", "case": "1", "stack": ["17", "03"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 442.296, "passed": 0}}
+{"cohort": "retry-q4", "case": "6", "stack": [], "metrics": {"tokens": 119, "output": 6, "calls": 3, "cached": 0, "ms": 437.175, "passed": 0}}
+{"cohort": "retry-q4", "case": "6", "stack": ["03"], "metrics": {"tokens": 113, "output": 6, "calls": 3, "cached": 0, "ms": 437.451, "passed": 0}}
+{"cohort": "retry-q4", "case": "7", "stack": ["03", "17"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 419.001, "passed": 0}}
+{"cohort": "retry-q4", "case": "1", "stack": ["03"], "metrics": {"tokens": 105, "output": 6, "calls": 3, "cached": 0, "ms": 413.257, "passed": 0}}
+{"cohort": "retry-q4", "case": "0", "stack": ["03", "17"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 413.104, "passed": 0}}
+{"cohort": "retry-q4", "case": "7", "stack": [], "metrics": {"tokens": 111, "output": 6, "calls": 3, "cached": 0, "ms": 428.46, "passed": 0}}
+{"cohort": "retry-q4", "case": "5", "stack": ["03", "17"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 439.689, "passed": 0}}
+{"cohort": "retry-q4", "case": "5", "stack": ["17", "03"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 432.141, "passed": 0}}
+{"cohort": "retry-q4", "case": "2", "stack": ["17", "03"], "metrics": {"tokens": 109, "output": 6, "calls": 3, "cached": 0, "ms": 450.07, "passed": 0}}
+{"cohort": "retry-q4", "case": "3", "stack": ["17"], "metrics": {"tokens": 115, "output": 6, "calls": 3, "cached": 0, "ms": 436.329, "passed": 0}}
