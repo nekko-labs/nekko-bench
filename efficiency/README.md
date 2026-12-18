@@ -74,3 +74,5 @@ Grammar was a follow-up after format failures. Its gain was 7 correct answers wi
 Same Qwen3 runtime as repairs-v1, temperature zero, seed by case, order seed 39, 32 output tokens. From efficiency run python behavior.py and python behavior.py --grammar, redirect each to separate new UTF-8 JSONL and compare separately with compare.py. Recorded outputs: behavior.jsonl and grammar.jsonl. Run python -m unittest to regrade.
 
 [04: Five functions through the native loop](native.md)
+
+[Optional tool selection, indexed context and Moss comparison protocol](autonomy.md)
