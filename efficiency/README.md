@@ -72,3 +72,5 @@ On Bench 96a6301 predict check_reply for 16 fixed inputs (7 True, 7 False, 2 Non
 Grammar was a follow-up after format failures. Its gain was 7 correct answers with dependencies versus 4 with full files: a positive interaction of 3 cases. Even the best arm guessed False 11 times. Function alone only matched a constant-answer baseline. Do not adopt from one function or extrapolate prediction to repair success. Next compare more functions and models.
 
 Same Qwen3 runtime as repairs-v1, temperature zero, seed by case, order seed 39, 32 output tokens. From efficiency run python behavior.py and python behavior.py --grammar, redirect each to separate new UTF-8 JSONL and compare separately with compare.py. Recorded outputs: behavior.jsonl and grammar.jsonl. Run python -m unittest to regrade.
+
+[04: Five functions through the native loop](native.md)
