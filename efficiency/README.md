@@ -41,3 +41,5 @@ Six deterministic public fixtures (totals, not per-case means):
 |06safe + 02: preview then search|10220|2|0|
 
 Both preview arms reread only changed results with visible diagnostic markers. This models a policy, not observed agent behavior. Full rereads can exceed raw; search alone minimizes text here but adds four calls versus the combined policy. These are alternative delivery strategies, not commutative filters. Retest with independently graded tasks, latency and actual provider counters before adoption.
+
+[Live repair selection: three paired cohorts](studies/repairs-v1/README.md)

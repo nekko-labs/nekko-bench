@@ -78,3 +78,5 @@ GitHub Actions: unit tests + feed validation on every PR.
 Contributors compare individual and stacked techniques against the same workloads across cost, speed, quality and reliability. Offline estimates stay separate from measured runs and the engine feed.
 
 Offline evidence trials compare raw, preview, lookup and combined policies including simulated follow-up calls and character costs, separate from model measurements.
+
+The exploratory lab reports local model tokens, latency and held-out patch selection grades separately from offline estimates.
