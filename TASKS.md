@@ -79,3 +79,5 @@ owner: Philip
 - [x] Token Efficiency: paired metrics and offline shell replay, see efficiency/README.md (#2, 2026-12-04).
 
 - [x] Token Efficiency #4: replay retrieval cost and diagnostic context coverage (2026-12-18).
+
+- [x] Token Efficiency #4: compare live delivery strategies in efficiency/studies/repairs-v1 (2026-12-18).
