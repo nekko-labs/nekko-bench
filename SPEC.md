@@ -82,3 +82,5 @@ Offline evidence trials compare raw, preview, lookup and combined policies inclu
 The exploratory lab reports local model tokens, latency and held-out patch selection grades separately from offline estimates.
 
 The exploratory stack study reports paired local model trials separately from CPU measurements and routing replays.
+
+The efficiency lab compares optional reads and automatic context against matched controls. External retrieval scoring uses public fixture exports, not automatic uploads.
