@@ -78,3 +78,5 @@ Same Qwen3 runtime as repairs-v1, temperature zero, seed by case, order seed 39,
 [Optional tool selection, indexed context and Moss comparison protocol](autonomy.md)
 
 [Local hybrid vs dense, lexical and forced retrieval](hybrid.md)
+
+[Integration decision and impact ledger for all 24 approaches](studies/decision/README.md)

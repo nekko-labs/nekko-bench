@@ -1,0 +1,15 @@
+{"query": "Which validation method routes a response by evaluation kind?", "target": "check_reply", "fts": "builtin", "dense": "builtin"}
+{"query": "Select the grader for a generated answer", "target": "check_reply", "fts": "expand_group", "dense": "builtin"}
+{"query": "Does the answer satisfy the requested check?", "target": "check_reply", "fts": "_raise", "dense": "check_reply"}
+{"query": "Determine if the input location uses HTTP or HTTPS", "target": "is_url", "fts": "_read", "dense": "is_url"}
+{"query": "Can this address be loaded from the web?", "target": "is_url", "fts": "load_approach", "dense": "_fetch"}
+{"query": "Distinguish a network link from a disk path", "target": "is_url", "fts": "load_approach", "dense": "_read"}
+{"query": "Is this value nonempty text?", "target": "_is_str", "fts": "expand_group", "dense": "_parse"}
+{"query": "Guard against null, numbers and blank strings", "target": "_is_str", "fts": "validate_prompts", "dense": "_parse"}
+{"query": "Test if stripping spaces leaves characters", "target": "_is_str", "fts": "validate_approach", "dense": "check_reply"}
+{"query": "Is this refactoring response equivalent to the reference after identifier substitution?", "target": "rename_correct", "fts": "expand_group", "dense": "rename_correct"}
+{"query": "Ignore surrounding markdown when comparing the renamed program", "target": "rename_correct", "fts": "rename_correct", "dense": "rename_correct"}
+{"query": "Verify an edited snippet ignoring outer whitespace", "target": "rename_correct", "fts": "rename_correct", "dense": "check_reply"}
+{"query": "Was the generated page finished inside a markdown fence?", "target": "html_complete", "fts": "rename_correct", "dense": "html_complete"}
+{"query": "Find a closing HTML element in a code block", "target": "html_complete", "fts": "check_reply", "dense": "html_complete"}
+{"query": "Did the website generator finish the document?", "target": "html_complete", "fts": "rename_correct", "dense": "html_complete"}

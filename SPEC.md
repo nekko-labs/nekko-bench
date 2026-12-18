@@ -86,3 +86,5 @@ The exploratory stack study reports paired local model trials separately from CP
 The efficiency lab compares optional reads and automatic context against matched controls. External retrieval scoring uses public fixture exports, not automatic uploads.
 
 The lab compares local lexical, vector and hybrid ranking separately from downstream model behavior.
+
+The efficiency lab records an integration decision per technique, separates synthetic controls from native loop results and lists unverified adoption gates.
