@@ -44,7 +44,7 @@ def predict(prompt,options,i):
     return answer,usage['tokens']
 
 
-def run(proc,job,model):
+def run(proc,job,model,retrieve=lookup):
     i,arm,name,task,truth = job
     assert receive(proc)['ready']
     start = time.perf_counter()
@@ -52,7 +52,7 @@ def run(proc,job,model):
     context = DOCS[name] if supplied else ''
     hit = ''
     if 'index' in arm and not supplied:
-        hit,context = lookup(task)
+        hit,context = retrieve(task)
     query = f'Predict {task}. Return True, False or None.'
     prompt = (context+'\n' if context else '') + query
     options = ANSWERS
