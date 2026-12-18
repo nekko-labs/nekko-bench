@@ -58,3 +58,17 @@ Bench c8fcc11, Qwen3 runtime from repairs-v1. Remove one return line at each of 
 |First|function|315.08|80.03|21/36|
 
 No output reached 100 tokens. Whole-file answers included assignments and bare expressions rather than return statements. Retest with behavioral tests and other models. Run source_trials.py with no arguments and with --front in an empty output location (move published source_rows.jsonl and source_front.jsonl aside in a disposable worktree). Use compare.py separately per file. Test fixture outputs are data only.
+
+## 04: predict behavior with direct dependencies
+
+On Bench 96a6301 predict check_reply for 16 fixed inputs (7 True, 7 False, 2 None). The trusted function grades the predictions, not generated code. Full source vs named function vs function with directly referenced module functions/classes. Selection uses Python AST, falling back to the file on missing, duplicate or unparsable definitions. No imports, globals or transitive resolution. The target name is supplied, not discovered.
+
+|Context|Plain correct / invalid|Mean tokens / ms|Grammar correct / invalid|Mean tokens / ms|
+|---|---:|---:|---:|---:|
+|File|4 / 7|3176 / 367|8 / 0|3163 / 308|
+|Function|7 / 0|96 / 45|7 / 0|96 / 40|
+|With dependencies|3 / 12|285 / 164|10 / 0|263 / 73|
+
+Grammar was a follow-up after format failures. Its gain was 7 correct answers with dependencies versus 4 with full files: a positive interaction of 3 cases. Even the best arm guessed False 11 times. Function alone only matched a constant-answer baseline. Do not adopt from one function or extrapolate prediction to repair success. Next compare more functions and models.
+
+Same Qwen3 runtime as repairs-v1, temperature zero, seed by case, order seed 39, 32 output tokens. From efficiency run python behavior.py and python behavior.py --grammar, redirect each to separate new UTF-8 JSONL and compare separately with compare.py. Recorded outputs: behavior.jsonl and grammar.jsonl. Run python -m unittest to regrade.
