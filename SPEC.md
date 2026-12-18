@@ -76,3 +76,5 @@ GitHub Actions: unit tests + feed validation on every PR.
 
 ## Token Efficiency
 Contributors compare individual and stacked techniques against the same workloads across cost, speed, quality and reliability. Offline estimates stay separate from measured runs and the engine feed.
+
+Offline evidence trials compare raw, preview, lookup and combined policies including simulated follow-up calls and character costs, separate from model measurements.

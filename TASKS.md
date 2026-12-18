@@ -77,3 +77,5 @@ owner: Philip
 - [ ] **T12** -- Run options on the model page: show combos with their numbers and risks (#3987 work item 7). Added: 2026-12-03
 
 - [x] Token Efficiency: paired metrics and offline shell replay, see efficiency/README.md (#2, 2026-12-04).
+
+- [x] Token Efficiency #4: replay retrieval cost and diagnostic context coverage (2026-12-18).
