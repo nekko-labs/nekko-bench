@@ -75,3 +75,5 @@ owner: Philip
 - [ ] **T14** -- Curate `qwen3.6-35b-a3b` combos (polystrata, nekko, llama-server-mtp) in `results/combos.json` so the 2026-12-03 runs reach the feed. Added: 2026-12-03
 - [ ] **T11** -- App-side reader: fetch results/index.json live, cache it, bundled snapshot (#3987 work item 6). Added: 2026-12-03
 - [ ] **T12** -- Run options on the model page: show combos with their numbers and risks (#3987 work item 7). Added: 2026-12-03
+
+- [x] Token Efficiency: paired metrics and offline shell replay, see efficiency/README.md (#2, 2026-12-04).

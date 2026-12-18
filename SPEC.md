@@ -73,3 +73,6 @@ GitHub Actions: unit tests + feed validation on every PR.
 
 - When should a run be excluded from the feed? (current: include everything that maps to a known combo)
 - Feed signing: should index.json be signed? (deferred)
+
+## Token Efficiency
+Contributors compare individual and stacked techniques against the same workloads across cost, speed, quality and reliability. Offline estimates stay separate from measured runs and the engine feed.

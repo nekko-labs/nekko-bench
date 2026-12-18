@@ -311,3 +311,5 @@ The scripts check these and refuse to start, or file the run as exploratory:
   developed in a separate repository; the `scripts.commit` in their manifests
   names commits there. The checks those runs passed are the ones `report.py`
   applies today, and it lists apart any run that fails the current rules.
+
+[Token Efficiency lab](efficiency/README.md)
