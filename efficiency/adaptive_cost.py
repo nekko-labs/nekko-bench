@@ -1,4 +1,5 @@
 """Single-request screen. No model output is executed or used for selection."""
+import hashlib
 import json
 import re
 import subprocess
@@ -9,6 +10,7 @@ from pathlib import Path
 from workflow_control import measure
 
 POLICIES = ['raw', 'native', 'short', 'filtered', 'adaptive']
+FOLLOW = ['raw', 'short', 'adaptive', 'combined', 'native']
 SHORT = 'Answer exactly as requested. Use only supplied evidence.'
 OUT = Path(__file__).with_name('adaptive-cost.jsonl')
 
@@ -53,8 +55,8 @@ def focus(question, evidence):
 
 
 def prepare(policy, question, evidence, native):
-    lines = focus(question, evidence) if policy in ('filtered', 'adaptive') else evidence
-    system = native if policy in ('native', 'filtered') else SHORT if policy == 'short' else ''
+    lines = focus(question, evidence) if policy in ('filtered', 'adaptive', 'combined') else evidence
+    system = native if policy in ('native', 'filtered') else SHORT if policy in ('short', 'combined') else ''
     return '\n'.join([question, *lines]), system
 
 
@@ -68,18 +70,18 @@ def capture(exe):
     return native['system']
 
 
-def schedule():
+def schedule(policies=POLICIES):
     for i, (family, question, evidence, truth) in enumerate(cases()):
-        offset = (i//10+i) % len(POLICIES)
-        for policy in POLICIES[offset:]+POLICIES[:offset]:
+        offset = (i//10+i) % len(policies)
+        for policy in policies[offset:]+policies[:offset]:
             yield i, family, policy, question, evidence, truth
 
 
-def run(exe):
+def run(exe, policies, out_path):
     native = capture(exe)
     measure(0, 'Reply OK', 'OK')
-    with OUT.open('x', newline='\n') as out:
-        for i, family, policy, q, evidence, truth in schedule():
+    with out_path.open('x', newline='\n') as out:
+        for i, family, policy, q, evidence, truth in schedule(policies):
             start = time.perf_counter()
             prompt, system = prepare(policy, q, evidence, native)
             row = measure(i, prompt, truth, system)
@@ -87,12 +89,18 @@ def run(exe):
             print(json.dumps(row), file=out, flush=True)
 
 
-def audit(rows):
-    for row, (i, family, policy, q, evidence, truth) in zip(rows, schedule(), strict=True):
+def audit(rows, policies=POLICIES):
+    for row, (i, family, policy, q, evidence, truth) in zip(rows, schedule(policies), strict=True):
         assert (row['i'], row['family'], row['policy']) == (i, family, policy)
         assert row['passed'] == (row['answer'].strip() == truth)
+        prompt, system = prepare(policy, q, evidence, 'native')
+        assert hashlib.sha256(prompt.encode()).hexdigest() == row['sha256']
+        if system == 'native':
+            assert row['system_hash'] == '94628c14bc040db617051ff926d5c0e8fac0b752a06c2e4d387a326f42a23e08'
+        else:
+            assert (hashlib.sha256(system.encode()).hexdigest() if system else None) == row['system_hash']
         assert row['tokens'] > 0 and row['elapsed'] > 0
-    for name in POLICIES:
+    for name in policies:
         group = [r for r in rows if r['policy'] == name]
         wins = sum(r['passed'] for r in group)
         print(name, wins, len(group), *(round(sum(r[k] for r in group)/wins, 2) if wins else None
@@ -100,6 +108,13 @@ def audit(rows):
 
 
 if __name__ == '__main__':
-    if len(sys.argv) == 2:
-        run(sys.argv[1])
-    audit([json.loads(line) for line in OUT.read_text().splitlines()])
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument('exe', nargs='?')
+    parser.add_argument('--follow', action='store_true')
+    args = parser.parse_args()
+    policies = FOLLOW if args.follow else POLICIES
+    output = OUT.with_name('adaptive-follow.jsonl') if args.follow else OUT
+    if args.exe:
+        run(args.exe, policies, output)
+    audit([json.loads(line) for line in output.read_text().splitlines()], policies)
