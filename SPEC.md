@@ -88,3 +88,5 @@ The efficiency lab compares optional reads and automatic context against matched
 The lab compares local lexical, vector and hybrid ranking separately from downstream model behavior.
 
 The efficiency lab records an integration decision per technique, separates synthetic controls from native loop results and lists unverified adoption gates.
+
+The efficiency lab pins direct user-only controls separately from versioned native first-request policies, without changing engine recommendations.

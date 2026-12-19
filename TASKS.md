@@ -89,3 +89,5 @@ owner: Philip
 - [x] #4: local retrieval and Q3 comparison; see efficiency/hybrid.md.
 
 - [x] #4: publish decision study and 24-item evidence ledger, see efficiency/studies/decision.
+
+- [x] #4: Compare pre-change direct prompts with native workflow captures (efficiency/workflows.md).
