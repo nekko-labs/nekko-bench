@@ -91,3 +91,5 @@ owner: Philip
 - [x] #4: publish decision study and 24-item evidence ledger, see efficiency/studies/decision.
 
 - [x] #4: Compare pre-change direct prompts with native workflow captures (efficiency/workflows.md).
+
+- [x] #4: compare matched read-only tool prompts and record formatting separately.

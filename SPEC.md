@@ -90,3 +90,5 @@ The lab compares local lexical, vector and hybrid ranking separately from downst
 The efficiency lab records an integration decision per technique, separates synthetic controls from native loop results and lists unverified adoption gates.
 
 The efficiency lab pins direct user-only controls separately from versioned native first-request policies, without changing engine recommendations.
+
+Matched tool controls share one synthetic read permission and grade exact output separately from code presence.
