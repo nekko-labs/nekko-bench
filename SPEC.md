@@ -92,3 +92,5 @@ The efficiency lab records an integration decision per technique, separates synt
 The efficiency lab pins direct user-only controls separately from versioned native first-request policies, without changing engine recommendations.
 
 Matched tool controls share one synthetic read permission and grade exact output separately from code presence.
+
+The prompt-cost screen compares matched requests with exact grading and charges failed responses to both token and latency cost per correct response. See [adaptive costs](efficiency/adaptive-cost.md).
