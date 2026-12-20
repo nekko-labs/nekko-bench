@@ -97,3 +97,5 @@ owner: Philip
 - [x] #4: Compare paired prompt and filtering costs on ten synthetic families (efficiency/adaptive-cost.md).
 
 - [x] #4: Regrade paired tool edits and compare time and tokens per passing repair.
+
+- [x] #4: Audit the native optimized prompt, caller references and a verification retry.

@@ -1,0 +1,64 @@
+{"i": 0, "policy": "full", "seed": 0, "trace": [{"tokens": 4313, "action": "read"}, {"tokens": 4513, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 1050.34}
+{"i": 0, "policy": "optimized", "seed": 0, "trace": [{"tokens": 2612, "action": "read"}, {"tokens": 2812, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 718.02}
+{"i": 0, "policy": "references", "seed": 0, "trace": [{"tokens": 2612, "action": "read"}, {"tokens": 2821, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 771.17}
+{"i": 0, "policy": "retry", "seed": 0, "trace": [{"tokens": 2612, "action": "read"}, {"tokens": 2812, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 849.19}
+{"i": 1, "policy": "optimized", "seed": 1, "trace": [{"tokens": 2608, "action": "read"}, {"tokens": 2805, "action": "edited", "choice": 0}], "failed": 0, "choice": 0, "ms": 745.59}
+{"i": 1, "policy": "references", "seed": 1, "trace": [{"tokens": 2608, "action": "read"}, {"tokens": 2887, "action": "edited", "choice": 0}], "failed": 0, "choice": 0, "ms": 731.8}
+{"i": 1, "policy": "retry", "seed": 1, "trace": [{"tokens": 2608, "action": "read"}, {"tokens": 2805, "action": "edited", "choice": 0}], "failed": 0, "choice": 0, "ms": 787.21}
+{"i": 1, "policy": "full", "seed": 1, "trace": [{"tokens": 4309, "action": "read"}, {"tokens": 4506, "action": "edited", "choice": 0}], "failed": 0, "choice": 0, "ms": 1084.62}
+{"i": 2, "policy": "references", "seed": 2, "trace": [{"tokens": 2616, "action": "read"}, {"tokens": 2902, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 762.71}
+{"i": 2, "policy": "retry", "seed": 2, "trace": [{"tokens": 2616, "action": "read"}, {"tokens": 2891, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 809.63}
+{"i": 2, "policy": "full", "seed": 2, "trace": [{"tokens": 4317, "action": "read"}, {"tokens": 4592, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 1109.87}
+{"i": 2, "policy": "optimized", "seed": 2, "trace": [{"tokens": 2616, "action": "read"}, {"tokens": 2891, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 775.5}
+{"i": 3, "policy": "retry", "seed": 3, "trace": [{"tokens": 2615, "action": "read"}, {"tokens": 2818, "action": "denied"}, {"tokens": 2886, "action": "stop"}], "failed": 2, "choice": 2, "ms": 1257.48}
+{"i": 3, "policy": "full", "seed": 3, "trace": [{"tokens": 4316, "action": "read"}, {"tokens": 4519, "action": "edited", "choice": 1}], "failed": 1, "choice": 1, "ms": 1122.74}
+{"i": 3, "policy": "optimized", "seed": 3, "trace": [{"tokens": 2615, "action": "read"}, {"tokens": 2818, "action": "denied"}, {"tokens": 2886, "action": "stop"}], "failed": 2, "choice": 2, "ms": 1299.72}
+{"i": 3, "policy": "references", "seed": 3, "trace": [{"tokens": 2615, "action": "read"}, {"tokens": 2827, "action": "denied"}, {"tokens": 2880, "action": "stop"}], "failed": 2, "choice": 2, "ms": 1239.92}
+{"i": 4, "policy": "full", "seed": 4, "trace": [{"tokens": 4317, "action": "read"}, {"tokens": 4519, "action": "edited", "choice": 0}], "failed": 1, "choice": 0, "ms": 1074.91}
+{"i": 4, "policy": "optimized", "seed": 4, "trace": [{"tokens": 2616, "action": "read"}, {"tokens": 2818, "action": "edited", "choice": 0}], "failed": 1, "choice": 0, "ms": 738.51}
+{"i": 4, "policy": "references", "seed": 4, "trace": [{"tokens": 2616, "action": "read"}, {"tokens": 2827, "action": "edited", "choice": 0}], "failed": 1, "choice": 0, "ms": 779.94}
+{"i": 4, "policy": "retry", "seed": 4, "trace": [{"tokens": 2616, "action": "read"}, {"tokens": 2818, "action": "edited", "choice": 0}, {"tokens": 2883, "action": "edited", "choice": 1}], "failed": 0, "choice": 1, "ms": 1202.93}
+{"i": 5, "policy": "optimized", "seed": 5, "trace": [{"tokens": 2614, "action": "read"}, {"tokens": 2841, "action": "edited", "choice": 2}], "failed": 4, "choice": 2, "ms": 775.58}
+{"i": 5, "policy": "references", "seed": 5, "trace": [{"tokens": 2614, "action": "read"}, {"tokens": 2844, "action": "edited", "choice": 2}], "failed": 4, "choice": 2, "ms": 737.67}
+{"i": 5, "policy": "retry", "seed": 5, "trace": [{"tokens": 2614, "action": "read"}, {"tokens": 2841, "action": "edited", "choice": 2}, {"tokens": 2930, "action": "denied"}], "failed": 4, "choice": 2, "ms": 1175.51}
+{"i": 5, "policy": "full", "seed": 5, "trace": [{"tokens": 4315, "action": "read"}, {"tokens": 4542, "action": "edited", "choice": 2}], "failed": 4, "choice": 2, "ms": 1073.59}
+{"i": 6, "policy": "references", "seed": 6, "trace": [{"tokens": 2614, "action": "read"}, {"tokens": 2846, "action": "edited", "choice": 2}], "failed": 5, "choice": 2, "ms": 778.52}
+{"i": 6, "policy": "retry", "seed": 6, "trace": [{"tokens": 2614, "action": "read"}, {"tokens": 2843, "action": "edited", "choice": 2}, {"tokens": 2921, "action": "denied"}], "failed": 5, "choice": 2, "ms": 1198.97}
+{"i": 6, "policy": "full", "seed": 6, "trace": [{"tokens": 4315, "action": "read"}, {"tokens": 4544, "action": "edited", "choice": 2}], "failed": 5, "choice": 2, "ms": 1081.71}
+{"i": 6, "policy": "optimized", "seed": 6, "trace": [{"tokens": 2614, "action": "read"}, {"tokens": 2843, "action": "edited", "choice": 2}], "failed": 5, "choice": 2, "ms": 783.81}
+{"i": 7, "policy": "retry", "seed": 7, "trace": [{"tokens": 2615, "action": "read"}, {"tokens": 2889, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 776.82}
+{"i": 7, "policy": "full", "seed": 7, "trace": [{"tokens": 4316, "action": "read"}, {"tokens": 4590, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 1080.91}
+{"i": 7, "policy": "optimized", "seed": 7, "trace": [{"tokens": 2615, "action": "read"}, {"tokens": 2889, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 748.95}
+{"i": 7, "policy": "references", "seed": 7, "trace": [{"tokens": 2615, "action": "read"}, {"tokens": 2900, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 772.86}
+{"i": 0, "policy": "references", "seed": 10, "trace": [{"tokens": 2612, "action": "read"}, {"tokens": 2821, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 723.57}
+{"i": 0, "policy": "retry", "seed": 10, "trace": [{"tokens": 2612, "action": "read"}, {"tokens": 2812, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 745.38}
+{"i": 0, "policy": "full", "seed": 10, "trace": [{"tokens": 4313, "action": "read"}, {"tokens": 4513, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 1056.74}
+{"i": 0, "policy": "optimized", "seed": 10, "trace": [{"tokens": 2612, "action": "read"}, {"tokens": 2812, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 814.83}
+{"i": 1, "policy": "retry", "seed": 11, "trace": [{"tokens": 2608, "action": "read"}, {"tokens": 2805, "action": "edited", "choice": 0}], "failed": 0, "choice": 0, "ms": 722.18}
+{"i": 1, "policy": "full", "seed": 11, "trace": [{"tokens": 4309, "action": "read"}, {"tokens": 4506, "action": "edited", "choice": 0}], "failed": 0, "choice": 0, "ms": 1029.41}
+{"i": 1, "policy": "optimized", "seed": 11, "trace": [{"tokens": 2608, "action": "read"}, {"tokens": 2805, "action": "edited", "choice": 0}], "failed": 0, "choice": 0, "ms": 760.32}
+{"i": 1, "policy": "references", "seed": 11, "trace": [{"tokens": 2608, "action": "read"}, {"tokens": 2887, "action": "edited", "choice": 0}], "failed": 0, "choice": 0, "ms": 773.19}
+{"i": 2, "policy": "full", "seed": 12, "trace": [{"tokens": 4317, "action": "read"}, {"tokens": 4592, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 1047.94}
+{"i": 2, "policy": "optimized", "seed": 12, "trace": [{"tokens": 2616, "action": "read"}, {"tokens": 2891, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 762.17}
+{"i": 2, "policy": "references", "seed": 12, "trace": [{"tokens": 2616, "action": "read"}, {"tokens": 2902, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 802.01}
+{"i": 2, "policy": "retry", "seed": 12, "trace": [{"tokens": 2616, "action": "read"}, {"tokens": 2891, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 783.55}
+{"i": 3, "policy": "optimized", "seed": 13, "trace": [{"tokens": 2615, "action": "read"}, {"tokens": 2818, "action": "denied"}, {"tokens": 2886, "action": "stop"}], "failed": 2, "choice": 2, "ms": 1249.79}
+{"i": 3, "policy": "references", "seed": 13, "trace": [{"tokens": 2615, "action": "read"}, {"tokens": 2827, "action": "denied"}, {"tokens": 2880, "action": "stop"}], "failed": 2, "choice": 2, "ms": 1239.32}
+{"i": 3, "policy": "retry", "seed": 13, "trace": [{"tokens": 2615, "action": "read"}, {"tokens": 2818, "action": "denied"}, {"tokens": 2886, "action": "stop"}], "failed": 2, "choice": 2, "ms": 1254.66}
+{"i": 3, "policy": "full", "seed": 13, "trace": [{"tokens": 4316, "action": "read"}, {"tokens": 4519, "action": "edited", "choice": 1}], "failed": 1, "choice": 1, "ms": 1108.04}
+{"i": 4, "policy": "references", "seed": 14, "trace": [{"tokens": 2616, "action": "read"}, {"tokens": 2827, "action": "edited", "choice": 0}], "failed": 1, "choice": 0, "ms": 740.12}
+{"i": 4, "policy": "retry", "seed": 14, "trace": [{"tokens": 2616, "action": "read"}, {"tokens": 2818, "action": "edited", "choice": 0}, {"tokens": 2883, "action": "edited", "choice": 1}], "failed": 0, "choice": 1, "ms": 1190.06}
+{"i": 4, "policy": "full", "seed": 14, "trace": [{"tokens": 4317, "action": "read"}, {"tokens": 4519, "action": "edited", "choice": 0}], "failed": 1, "choice": 0, "ms": 1118.53}
+{"i": 4, "policy": "optimized", "seed": 14, "trace": [{"tokens": 2616, "action": "read"}, {"tokens": 2818, "action": "edited", "choice": 0}], "failed": 1, "choice": 0, "ms": 762.58}
+{"i": 5, "policy": "retry", "seed": 15, "trace": [{"tokens": 2614, "action": "read"}, {"tokens": 2841, "action": "edited", "choice": 2}, {"tokens": 2930, "action": "denied"}], "failed": 4, "choice": 2, "ms": 1208.25}
+{"i": 5, "policy": "full", "seed": 15, "trace": [{"tokens": 4315, "action": "read"}, {"tokens": 4542, "action": "edited", "choice": 2}], "failed": 4, "choice": 2, "ms": 1130.41}
+{"i": 5, "policy": "optimized", "seed": 15, "trace": [{"tokens": 2614, "action": "read"}, {"tokens": 2841, "action": "edited", "choice": 2}], "failed": 4, "choice": 2, "ms": 760.58}
+{"i": 5, "policy": "references", "seed": 15, "trace": [{"tokens": 2614, "action": "read"}, {"tokens": 2844, "action": "edited", "choice": 2}], "failed": 4, "choice": 2, "ms": 807.39}
+{"i": 6, "policy": "full", "seed": 16, "trace": [{"tokens": 4315, "action": "read"}, {"tokens": 4544, "action": "edited", "choice": 2}], "failed": 5, "choice": 2, "ms": 1143.01}
+{"i": 6, "policy": "optimized", "seed": 16, "trace": [{"tokens": 2614, "action": "read"}, {"tokens": 2843, "action": "edited", "choice": 2}], "failed": 5, "choice": 2, "ms": 809.79}
+{"i": 6, "policy": "references", "seed": 16, "trace": [{"tokens": 2614, "action": "read"}, {"tokens": 2846, "action": "edited", "choice": 2}], "failed": 5, "choice": 2, "ms": 821.54}
+{"i": 6, "policy": "retry", "seed": 16, "trace": [{"tokens": 2614, "action": "read"}, {"tokens": 2843, "action": "edited", "choice": 2}, {"tokens": 2921, "action": "denied"}], "failed": 5, "choice": 2, "ms": 1255.42}
+{"i": 7, "policy": "optimized", "seed": 17, "trace": [{"tokens": 2615, "action": "read"}, {"tokens": 2889, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 771.27}
+{"i": 7, "policy": "references", "seed": 17, "trace": [{"tokens": 2615, "action": "read"}, {"tokens": 2900, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 780.94}
+{"i": 7, "policy": "retry", "seed": 17, "trace": [{"tokens": 2615, "action": "read"}, {"tokens": 2889, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 773.96}
+{"i": 7, "policy": "full", "seed": 17, "trace": [{"tokens": 4316, "action": "read"}, {"tokens": 4590, "action": "edited", "choice": 2}], "failed": 0, "choice": 2, "ms": 1112.84}
