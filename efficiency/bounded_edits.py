@@ -83,7 +83,7 @@ def schema(name, description, **fields):
         parameters=dict(type='object', properties=props, required=list(props), additionalProperties=False)))
 
 
-def trial(i, policy, system, seed):
+def trial(i, policy, system, seed, *, callers=False, retry=False):
     name, good, bad, other = BUGS[i]
     tools = [schema('inspect', 'Read the affected function and its test report.'),
              schema('edit', 'Replace the marked fragment in the affected function.',
@@ -116,7 +116,18 @@ def trial(i, policy, system, seed):
             result = ws.tool(fn['name'], args, policy in ('combined', 'filtered'))
             step['action'] = result if result in ('edited','denied') else 'read'
             if result == 'edited':
-                break
+                step['choice'] = sorted(ws.options).index(ws.current)
+                if not retry:
+                    break
+                retry = False
+                failures = [label for label, ok in checks(ws.path) if not ok]
+                if not failures:
+                    break
+                result = 'Still failing: '+str(failures)+'. Correct the edit once using a different replacement.'
+            elif callers and step['action'] == 'read':
+                references = [line.strip() for line in ws.path.read_text(encoding='utf8').splitlines()
+                              if name+'(' in line and not line.startswith('def ')]
+                result += '\nReferences: '+str(references[:4])
             messages.extend([msg, dict(role='tool', tool_call_id=calls[0]['id'], content=result)])
         failed = sum(not ok for _, ok in checks(ws.path))
         return dict(i=i, policy=policy, seed=seed, trace=trace, failed=failed,
