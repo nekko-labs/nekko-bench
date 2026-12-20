@@ -99,3 +99,5 @@ owner: Philip
 - [x] #4: Regrade paired tool edits and compare time and tokens per passing repair.
 
 - [x] #4: Audit the native optimized prompt, caller references and a verification retry.
+
+- [x] #4: Measure prompt processing, generation, strict and layout quality, retry outcomes and offline model selection.

@@ -98,3 +98,5 @@ The prompt-cost screen compares matched requests with exact grading and charges 
 The bounded edit screen measures matched read and edit calls on disposable source copies, grading behavior without executing generated code. See [repair results](efficiency/bounded-edits.md).
 
 Compare native wording with matched edits, optional references and one verification retry. See [results](efficiency/optimized-trials.md).
+
+The multi-metric [optimization scorecard](efficiency/impact.md) compares paired local requests and reports replayed routing and repair metrics separately. It does not estimate provider bills or alter the feed.
