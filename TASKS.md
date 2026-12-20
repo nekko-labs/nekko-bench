@@ -95,3 +95,5 @@ owner: Philip
 - [x] #4: compare matched read-only tool prompts and record formatting separately.
 
 - [x] #4: Compare paired prompt and filtering costs on ten synthetic families (efficiency/adaptive-cost.md).
+
+- [x] #4: Regrade paired tool edits and compare time and tokens per passing repair.

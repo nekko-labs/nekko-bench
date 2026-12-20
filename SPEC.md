@@ -94,3 +94,5 @@ The efficiency lab pins direct user-only controls separately from versioned nati
 Matched tool controls share one synthetic read permission and grade exact output separately from code presence.
 
 The prompt-cost screen compares matched requests with exact grading and charges failed responses to both token and latency cost per correct response. See [adaptive costs](efficiency/adaptive-cost.md).
+
+The bounded edit screen measures matched read and edit calls on disposable source copies, grading behavior without executing generated code. See [repair results](efficiency/bounded-edits.md).
