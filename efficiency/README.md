@@ -1,5 +1,7 @@
 # Token Efficiency lab
 
+[Optimization scorecard and contributor guide](impact.md) · [Charts and measurements](impact-results.md)
+
 [Technique IDs and controls](https://github.com/nekko-labs/nekko-agent/blob/main/bench/efficiency.md). Separate from engine recommendations and the results feed. Python 3.11+, from this directory:
 
     python -m unittest
