@@ -70,6 +70,8 @@ owner: Philip
 - [x] **T10** -- nekko-agent PR #3990: delete bench/, update docs/benchmarks.md, fix all references. Done: 2026-12-03
 - [x] **T13** -- Add PolyStrata as a what-if engine (`polystrata` in `runtimes.py`) and the `qwen3.6-35b-a3b` model (Unsloth UD-Q4_K_M, the GGUF PolyStrata's setup downloads). Chat, website and code-edit runs on the RTX 5090 against llama-server, llama-server-mtp and Nekko default. Done: 2026-12-03. Notes: no combos/picks yet, so the runs do not reach the app feed (T14).
 
+- [x] **T15** -- Community speed runs: `quick.py`, `submissions/`, `speed_index.py` and `results/speed.json`, checked in CI. Done: 2026-12-25
+
 ## Backlog / Planned
 
 - [ ] **T14** -- Curate `qwen3.6-35b-a3b` combos (polystrata, nekko, llama-server-mtp) in `results/combos.json` so the 2026-12-03 runs reach the feed. Added: 2026-12-03

@@ -55,6 +55,10 @@ Standard-library Python 3 (`scripts/bench.py`). No install required. Measures to
 
 `scripts/scrub.py` strips home paths and process command-line lists from run folders so contributors can safely share their data.
 
+### Community speed runs [first version]
+
+A broad, public database of local model speed across many GPUs and Macs. Anyone runs `scripts/quick.py` against the engine they already use and shares one small file by pull request. `scripts/speed_index.py` checks every file, computes the figures from its samples and builds `results/speed.json` (schema `nekko-bench/speed/1`). A row is marked confirmed when a different person gets within 15% on the same setup. The app's feed, `results/index.json`, is separate and unchanged.
+
 ### CI [shipped]
 
 GitHub Actions: unit tests + feed validation on every PR.
@@ -67,7 +71,7 @@ GitHub Actions: unit tests + feed validation on every PR.
 
 - Not a model quality benchmark (completeness only, not correctness beyond the check)
 - Not a hosted API (raw GitHub URL is the first endpoint)
-- Not a cross-platform benchmark (Windows/NVIDIA primary; Apple Silicon via stream_bench.py)
+- Full engine comparisons and energy stay Windows/NVIDIA first (Apple Silicon via stream_bench.py); community speed runs work on any hardware
 
 ## Open Questions
 
