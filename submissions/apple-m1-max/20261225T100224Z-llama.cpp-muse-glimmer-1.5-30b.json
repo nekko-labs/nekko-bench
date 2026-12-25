@@ -1,0 +1,87 @@
+{
+  "schema": "nekko-bench/submission/1",
+  "measuredAt": "2026-12-25T10:02:24Z",
+  "by": "ermish",
+  "hardware": {
+    "gpu": "Apple M1 Max",
+    "class": "apple-m1-max",
+    "memoryGb": 64,
+    "gpuCount": 1,
+    "os": "macos",
+    "driver": null,
+    "gpuCores": 32
+  },
+  "engine": {
+    "name": "llama.cpp",
+    "version": "b13494"
+  },
+  "model": {
+    "name": "muse-glimmer-1.5-30b",
+    "weights": "AtomicChat/Muse-Glimmer-1.5-30B-GGUF",
+    "quant": "Q4_K_M",
+    "drafter": "none"
+  },
+  "notes": "thinking on, effort low. standard run: -c 16384 -np 1 -ngl 999 --no-mmproj",
+  "samples": [
+    {
+      "workload": "chat",
+      "ttftS": 0.626,
+      "decodeTps": 12.6,
+      "wallS": 10.21,
+      "tokens": 121,
+      "joules": null,
+      "avgWatts": null,
+      "passed": null
+    },
+    {
+      "workload": "chat",
+      "ttftS": 0.625,
+      "decodeTps": 12.5,
+      "wallS": 10.82,
+      "tokens": 128,
+      "joules": null,
+      "avgWatts": null,
+      "passed": null
+    },
+    {
+      "workload": "chat",
+      "ttftS": 0.624,
+      "decodeTps": 12.6,
+      "wallS": 10.47,
+      "tokens": 124,
+      "joules": null,
+      "avgWatts": null,
+      "passed": null
+    },
+    {
+      "workload": "code-edit",
+      "ttftS": 25.241,
+      "decodeTps": 11.9,
+      "wallS": 282.48,
+      "tokens": 3073,
+      "joules": null,
+      "avgWatts": null,
+      "passed": true
+    },
+    {
+      "workload": "code-edit",
+      "ttftS": 28.281,
+      "decodeTps": 11.4,
+      "wallS": 323.88,
+      "tokens": 3383,
+      "joules": null,
+      "avgWatts": null,
+      "passed": true
+    },
+    {
+      "workload": "code-edit",
+      "ttftS": 31.361,
+      "decodeTps": 11.1,
+      "wallS": 351.2,
+      "tokens": 3535,
+      "joules": null,
+      "avgWatts": null,
+      "passed": true
+    }
+  ]
+}

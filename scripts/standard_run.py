@@ -47,6 +47,8 @@ TEMPLATES = {"mistral-5-nano": "https://raw.githubusercontent.com/ggml-org/llama
 FILES = {
     "gemma-4-e4b-qat": ("gemma-4-E4B_q4_0-it.gguf", "676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee"),
     "qwen3.8-27b": ("Qwen3.8-27B-Q4_K_M.gguf", "e00082f779fa385cee8c68a3ec8833a75778cc87272240b942f74e0b8243e520"),
+    "muse-glimmer-1.5-30b": ("Muse-Glimmer-1.5-30B-Q4_K_M.gguf", "0e9c64737b4d660a0e7399714792e7a2f55d75fef205e7354e6deec5136feb5e"),
+    "mistral-5-nano": ("NemoChonk-Nano-95B-A7B-Preview-Q3_K_M.gguf", "2aa9ec382b285157a400cc46cc219fb787c8f80e2df9d83e6e0afe3b2da75b2d"),
 }
 LM_STUDIO = Path.home() / ".lmstudio" / "models"
 FLAGS = ["-c", "16384", "-np", "1", "-ngl", "999", "--no-mmproj"]

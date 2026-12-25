@@ -71,7 +71,7 @@ owner: Philip
 - [x] **T13** -- Add PolyStrata as a what-if engine (`polystrata` in `runtimes.py`) and the `qwen3.6-35b-a3b` model (Unsloth UD-Q4_K_M, the GGUF PolyStrata's setup downloads). Chat, website and code-edit runs on the RTX 5090 against llama-server, llama-server-mtp and Nekko default. Done: 2026-12-03. Notes: no combos/picks yet, so the runs do not reach the app feed (T14).
 
 - [x] **T15** -- Community speed runs: `quick.py`, `standard_run.py`, `submissions/`, `speed_index.py` and `results/speed.json`, checked in CI. Done: 2026-12-25
-- [x] **T16** -- Muse Glimmer 1.5 30B and Mistral 5 Nano in `standard_run.py`: `--quant`, `--reasoning-effort` in `quick.py`, a minimum llama.cpp build per model, and build numbers read from the new `--version` format. No measured results yet. Done: 2026-12-25
+- [x] **T16** -- Muse Glimmer 1.5 30B and Mistral 5 Nano in `standard_run.py`: `--quant`, `--reasoning-effort` in `quick.py`, a minimum llama.cpp build per model, and build numbers read from the new `--version` format. First results: M1 Max, 64 GB. Done: 2026-12-25
 
 ## Backlog / Planned
 
