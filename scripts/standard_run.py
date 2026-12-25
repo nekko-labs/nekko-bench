@@ -4,12 +4,15 @@
 
 Needs llama.cpp's `llama-server` (on a Mac: `brew install llama.cpp`). For each
 model it starts the server, which downloads the model the first time, runs
-quick.py against it and stops the server. Files land in submissions/.
+quick.py against it and stops the server. Files land in submissions/. A copy of
+the same file in LM Studio's folder, or one named with --gguf, is used instead
+of a download once its checksum matches.
 """
 
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 import shutil
 import socket
@@ -26,6 +29,12 @@ MODELS = {
     "gemma-4-e4b-qat": ("google/gemma-4-E4B-it-qat-q4_0-gguf", "", "q4_0"),
     "qwen3.8-27b": ("lmstudio-community/Qwen3.8-27B-GGUF", ":Q4_K_M", "Q4_K_M"),
 }
+# The exact file each run must use, so a copy you already have can stand in for the download.
+FILES = {
+    "gemma-4-e4b-qat": ("gemma-4-E4B_q4_0-it.gguf", "676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee"),
+    "qwen3.8-27b": ("Qwen3.8-27B-Q4_K_M.gguf", "e00082f779fa385cee8c68a3ec8833a75778cc87272240b942f74e0b8243e520"),
+}
+LM_STUDIO = Path.home() / ".lmstudio" / "models"
 FLAGS = ["-c", "16384", "-np", "1", "-ngl", "999", "--no-mmproj"]
 
 
@@ -49,6 +58,33 @@ def build_number(version_text: str) -> int | None:
     """From "version: 12969 (abc)" or, in newer releases, "version: 1.2.0-dev (build 13494, commit abc)"."""
     m = re.search(r"\bbuild:?\s*(\d+)", version_text) or re.search(r"version:\s*(\d+)\s", version_text)
     return int(m.group(1)) if m else None
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        while block := f.read(1 << 22):
+            h.update(block)
+    return h.hexdigest()
+
+
+def local_copy(name: str, given: Path | None) -> Path | None:
+    """A copy already on disk (--gguf, else LM Studio's), if it is exactly the right file."""
+    if name not in FILES:
+        return None
+    filename, expected = FILES[name]
+    path = given or LM_STUDIO / MODELS[name][0] / filename
+    if not path.is_file():
+        if given:
+            sys.exit(f"{given} was not found.")
+        return None
+    print(f"\n{name}: checking the copy at {path}", flush=True)
+    if sha256(path) == expected:
+        return path
+    if given:
+        sys.exit(f"{given} is not the file this test uses ({filename} from {MODELS[name][0]}), so results would not compare.")
+    print("It is a different version, so the right one will be downloaded.")
+    return None
 
 
 def free_port() -> int:
@@ -75,9 +111,13 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--by", required=True, help="your GitHub name, shown publicly")
     p.add_argument("--models", nargs="+", choices=list(MODELS), default=list(MODELS))
+    p.add_argument("--gguf", type=Path, help="a copy you already have, with one --models name; it must be the same file")
     p.add_argument("--llama-server", default="llama-server", help="path, if it is not on PATH")
     p.add_argument("--skip-power-check", action="store_true", help=argparse.SUPPRESS)
     args, extra = p.parse_known_args()  # anything else goes to quick.py: --gpu, --memory-gb, --out
+
+    if args.gguf and (len(args.models) != 1 or args.models[0] not in FILES):
+        p.error("--gguf needs exactly one --models name, one of: " + ", ".join(FILES))
 
     exe = shutil.which(args.llama_server)
     if not exe:
@@ -91,11 +131,13 @@ def main() -> int:
     failed = []
     for name in args.models:
         repo, tag, quant = MODELS[name]
+        copy = local_copy(name, args.gguf)
+        source = ["-m", str(copy)] if copy else ["-hf", repo + tag]
         port = free_port()
         url = f"http://127.0.0.1:{port}/v1"
-        print(f"\n{name}: starting (the first time downloads the model, which can take a while)", flush=True)
+        print(f"\n{name}: starting" + ("" if copy else " (the first time downloads the model, which can take a while)"), flush=True)
         with tempfile.NamedTemporaryFile("w", suffix=".log", delete=False) as log:
-            server = subprocess.Popen([exe, "-hf", repo + tag, "--host", "127.0.0.1", "--port", str(port), *FLAGS],
+            server = subprocess.Popen([exe, *source, "--host", "127.0.0.1", "--port", str(port), *FLAGS],
                                       stdout=log, stderr=subprocess.STDOUT)
         try:
             ok = wait_ready(server, url) and subprocess.run(

@@ -10,6 +10,7 @@ import time
 import unittest
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).parent))
 import promptsets as ps  # noqa: E402
@@ -172,6 +173,24 @@ class BuildNumber(unittest.TestCase):
         self.assertEqual(standard_run.build_number("version: 12969 (abc1234)\nbuilt with clang"), 12969)
         self.assertEqual(standard_run.build_number("version: 1.2.0-dev (build 13494, commit 22089e2be)"), 13494)
         self.assertIsNone(standard_run.build_number("version: 1.2.0"))
+
+
+class LocalCopy(unittest.TestCase):
+    def test_only_the_exact_file_is_used(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            name = "qwen3.8-27b"
+            path = Path(tmp) / standard_run.MODELS[name][0] / standard_run.FILES[name][0]
+            with mock.patch.object(standard_run, "LM_STUDIO", Path(tmp)):
+                self.assertIsNone(standard_run.local_copy(name, None))
+                path.parent.mkdir(parents=True)
+                path.write_bytes(b"another build")
+                self.assertIsNone(standard_run.local_copy(name, None))
+                with self.assertRaises(SystemExit):
+                    standard_run.local_copy(name, path)
+                right = {name: (path.name, standard_run.sha256(path))}
+                with mock.patch.object(standard_run, "FILES", right):
+                    self.assertEqual(standard_run.local_copy(name, None), path)
+                    self.assertEqual(standard_run.local_copy(name, path), path)
 
 
 if __name__ == "__main__":

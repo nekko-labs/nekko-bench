@@ -16,7 +16,8 @@ and a Mac with 32 GB of memory or more. With less, add `--models gemma-4-e4b-qat
    git clone https://github.com/nekko-labs/nekko-bench
    cd nekko-bench
    ```
-3. Start the run with your own GitHub name. The first time, it downloads the models.
+3. Start the run with your own GitHub name. The first time, it downloads the models,
+   except any that LM Studio already has as the exact same file.
    ```
    caffeinate -i python3 scripts/standard_run.py --by your-github-name
    ```
