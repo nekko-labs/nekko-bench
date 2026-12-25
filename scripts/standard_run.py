@@ -45,6 +45,12 @@ def power_problem() -> str | None:
     return None
 
 
+def build_number(version_text: str) -> int | None:
+    """From "version: 12969 (abc)" or, in newer releases, "version: 1.2.0-dev (build 13494, commit abc)"."""
+    m = re.search(r"\bbuild:?\s*(\d+)", version_text) or re.search(r"version:\s*(\d+)\s", version_text)
+    return int(m.group(1)) if m else None
+
+
 def free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -79,8 +85,8 @@ def main() -> int:
     problem = None if args.skip_power_check else power_problem()
     if problem:
         sys.exit(problem)
-    found = re.search(r"version:\s*(\d+)", out(exe, "--version"))
-    version = f"b{found.group(1)}" if found else "unknown"
+    build = build_number(out(exe, "--version"))
+    version = f"b{build}" if build else "unknown"
 
     failed = []
     for name in args.models:

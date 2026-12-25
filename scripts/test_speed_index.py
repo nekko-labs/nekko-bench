@@ -14,6 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import promptsets as ps  # noqa: E402
 import speed_index as si  # noqa: E402
+import standard_run  # noqa: E402
 
 SAMPLE = {"workload": "chat", "ttftS": 0.1, "decodeTps": 100.0, "wallS": 1.4, "tokens": 128, "joules": 400.0,
           "avgWatts": 300.0, "passed": None}
@@ -164,6 +165,13 @@ class Standard(unittest.TestCase):
             self.assertEqual(len(files), 1, r.stdout + r.stderr)
             self.assertIn("gemma-4-e4b-qat", r.stdout)
             self.assertEqual(json.loads(files[0].read_text())["engine"], {"name": "llama.cpp", "version": "b12900"})
+
+
+class BuildNumber(unittest.TestCase):
+    def test_old_and_new_version_lines(self):
+        self.assertEqual(standard_run.build_number("version: 12969 (abc1234)\nbuilt with clang"), 12969)
+        self.assertEqual(standard_run.build_number("version: 1.2.0-dev (build 13494, commit 22089e2be)"), 13494)
+        self.assertIsNone(standard_run.build_number("version: 1.2.0"))
 
 
 if __name__ == "__main__":
