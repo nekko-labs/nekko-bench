@@ -1,0 +1,87 @@
+{
+  "schema": "nekko-bench/submission/1",
+  "measuredAt": "2026-12-25T08:58:19Z",
+  "by": "ermish",
+  "hardware": {
+    "gpu": "Apple M1 Max",
+    "class": "apple-m1-max",
+    "memoryGb": 64,
+    "gpuCount": 1,
+    "os": "macos",
+    "driver": null,
+    "gpuCores": 32
+  },
+  "engine": {
+    "name": "nekko",
+    "version": "b12969"
+  },
+  "model": {
+    "name": "gemma-4-e4b-qat",
+    "weights": "google/gemma-4-E4B-it-qat-q4_0-gguf",
+    "quant": "q4_0",
+    "drafter": "spec-default"
+  },
+  "notes": "--ctx-size 65536 --parallel 1 --cache-type-k q8_0 --cache-type-v q8_0 --cache-reuse 256 --no-cache-idle-slots --spec-default (Nekko defaults)",
+  "samples": [
+    {
+      "workload": "chat",
+      "ttftS": 0.054,
+      "decodeTps": 48.0,
+      "wallS": 2.24,
+      "tokens": 105,
+      "joules": null,
+      "avgWatts": null,
+      "passed": null
+    },
+    {
+      "workload": "chat",
+      "ttftS": 0.073,
+      "decodeTps": 47.9,
+      "wallS": 2.26,
+      "tokens": 105,
+      "joules": null,
+      "avgWatts": null,
+      "passed": null
+    },
+    {
+      "workload": "chat",
+      "ttftS": 0.073,
+      "decodeTps": 47.2,
+      "wallS": 2.38,
+      "tokens": 109,
+      "joules": null,
+      "avgWatts": null,
+      "passed": null
+    },
+    {
+      "workload": "code-edit",
+      "ttftS": 2.825,
+      "decodeTps": 219.2,
+      "wallS": 19.51,
+      "tokens": 3654,
+      "joules": null,
+      "avgWatts": null,
+      "passed": true
+    },
+    {
+      "workload": "code-edit",
+      "ttftS": 3.023,
+      "decodeTps": 233.0,
+      "wallS": 19.64,
+      "tokens": 3866,
+      "joules": null,
+      "avgWatts": null,
+      "passed": true
+    },
+    {
+      "workload": "code-edit",
+      "ttftS": 3.202,
+      "decodeTps": 197.8,
+      "wallS": 23.88,
+      "tokens": 4086,
+      "joules": null,
+      "avgWatts": null,
+      "passed": false
+    }
+  ]
+}
