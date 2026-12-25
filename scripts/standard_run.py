@@ -4,7 +4,9 @@
 
 Needs llama.cpp's `llama-server` (on a Mac: `brew install llama.cpp`). For each
 model it starts the server, which downloads the model the first time, runs
-quick.py against it and stops the server. Files land in submissions/.
+quick.py against it and stops the server. Files land in submissions/. A copy of
+the same file in LM Studio's folder, or one named with --gguf, is used instead
+of a download once its checksum matches.
 
 Two newer models run only when named, because one of them needs far more memory:
 
@@ -16,6 +18,7 @@ They cannot turn thinking off, so they run at low effort and their files say so.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import re
 import shutil
 import socket
@@ -40,6 +43,12 @@ EFFORT = {"muse-glimmer-1.5-30b": "low", "mistral-5-nano": "low"}
 MIN_BUILD = {"muse-glimmer-1.5-30b": 12406, "mistral-5-nano": 13465}  # older llama.cpp cannot load the file
 # Mistral's template, from llama.cpp itself, keeps the reasoning apart from the answer.
 TEMPLATES = {"mistral-5-nano": "https://raw.githubusercontent.com/ggml-org/llama.cpp/b13494/models/templates/mistralai-NemoChonk.jinja"}
+# The exact file each run must use, so a copy you already have can stand in for the download.
+FILES = {
+    "gemma-4-e4b-qat": ("gemma-4-E4B_q4_0-it.gguf", "676c35070db6dbe52f93e9c864ee0fba4eddea94b9c875d9cb10daff453fbaee"),
+    "qwen3.8-27b": ("Qwen3.8-27B-Q4_K_M.gguf", "e00082f779fa385cee8c68a3ec8833a75778cc87272240b942f74e0b8243e520"),
+}
+LM_STUDIO = Path.home() / ".lmstudio" / "models"
 FLAGS = ["-c", "16384", "-np", "1", "-ngl", "999", "--no-mmproj"]
 
 
@@ -74,6 +83,33 @@ def template_flags(name: str) -> list[str]:
     return ["--jinja", "--chat-template-file", str(path)]
 
 
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        while block := f.read(1 << 22):
+            h.update(block)
+    return h.hexdigest()
+
+
+def local_copy(name: str, given: Path | None) -> Path | None:
+    """A copy already on disk (--gguf, else LM Studio's), if it is exactly the right file."""
+    if name not in FILES:
+        return None
+    filename, expected = FILES[name]
+    path = given or LM_STUDIO / MODELS[name][0] / filename
+    if not path.is_file():
+        if given:
+            sys.exit(f"{given} was not found.")
+        return None
+    print(f"\n{name}: checking the copy at {path}", flush=True)
+    if sha256(path) == expected:
+        return path
+    if given:
+        sys.exit(f"{given} is not the file this test uses ({filename} from {MODELS[name][0]}), so results would not compare.")
+    print("It is a different version, so the right one will be downloaded.")
+    return None
+
+
 def free_port() -> int:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
@@ -99,12 +135,17 @@ def main() -> int:
     p.add_argument("--by", required=True, help="your GitHub name, shown publicly")
     p.add_argument("--models", nargs="+", choices=list(MODELS), default=STANDARD)
     p.add_argument("--quant", help="another quantization from the same repository, with one --models name")
+    p.add_argument("--gguf", type=Path, help="a copy you already have, with one --models name; it must be the same file")
     p.add_argument("--llama-server", default="llama-server", help="path, if it is not on PATH")
     p.add_argument("--skip-power-check", action="store_true", help=argparse.SUPPRESS)
     args, extra = p.parse_known_args()  # anything else goes to quick.py: --gpu, --memory-gb, --out
 
     if args.quant and len(args.models) != 1:
         p.error("--quant needs exactly one --models name")
+    if args.quant and args.gguf:
+        p.error("--gguf only works with the default quantization, so not with --quant")
+    if args.gguf and (len(args.models) != 1 or args.models[0] not in FILES):
+        p.error("--gguf needs exactly one --models name, one of: " + ", ".join(FILES))
 
     exe = shutil.which(args.llama_server)
     if not exe:
@@ -125,11 +166,13 @@ def main() -> int:
             tag, quant = f":{args.quant}", args.quant
         effort = ["--reasoning-effort", EFFORT[name]] if name in EFFORT else []
         template = template_flags(name)
+        copy = None if args.quant else local_copy(name, args.gguf)  # the checksum is for the default quant
+        source = ["-m", str(copy)] if copy else ["-hf", repo + tag]
         port = free_port()
         url = f"http://127.0.0.1:{port}/v1"
-        print(f"\n{name}: starting (the first time downloads the model, which can take a while)", flush=True)
+        print(f"\n{name}: starting" + ("" if copy else " (the first time downloads the model, which can take a while)"), flush=True)
         with tempfile.NamedTemporaryFile("w", suffix=".log", delete=False) as log:
-            server = subprocess.Popen([exe, "-hf", repo + tag, "--host", "127.0.0.1", "--port", str(port), *FLAGS, *template],
+            server = subprocess.Popen([exe, *source, "--host", "127.0.0.1", "--port", str(port), *FLAGS, *template],
                                       stdout=log, stderr=subprocess.STDOUT)
         try:
             ok = wait_ready(server, url) and subprocess.run(
