@@ -22,6 +22,7 @@ import platform
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.request
 from datetime import datetime, timezone
@@ -178,7 +179,10 @@ def main() -> int:
             "notes": args.notes, "samples": samples}
     problems = si.check_submission(data)
     if problems:
-        print("Not saved, this run cannot be shared:\n  " + "\n  ".join(problems))
+        # Kept outside submissions/, so a long run is not lost if the check itself is wrong.
+        with tempfile.NamedTemporaryFile("w", prefix="nekko-bench-", suffix=".json", delete=False, encoding="utf-8") as f:
+            json.dump(data, f, indent=2, ensure_ascii=False)
+        print("This run failed the checks and cannot be shared:\n  " + "\n  ".join(problems) + f"\nThe data is in {f.name}")
         return 1
     dest = args.out / hw["class"] / f"{now:%Y%m%dT%H%M%SZ}-{args.engine}-{args.model}.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
