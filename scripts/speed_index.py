@@ -93,8 +93,9 @@ def check_submission(d: object) -> list[str]:
             bad.append(f"samples[{i}]: energy must be a positive number or null")
         if s.get("passed") not in (True, False, None):
             bad.append(f"samples[{i}]: passed must be true, false or null")
-        # Decoding cannot take longer than the request, with 20 ms for rounding.
-        if (s["tokens"] - 1) / s["decodeTps"] > s["wallS"] - s["ttftS"] + 0.02:
+        # Decoding cannot take longer than the request, with 20 ms for rounding the times. The speed is
+        # rounded to 0.1 tok/s, which on a long, slow reply is worth more than a second.
+        if (s["tokens"] - 1) / (s["decodeTps"] + 0.05) > s["wallS"] - s["ttftS"] + 0.02:
             bad.append(f"samples[{i}]: the speed does not match the tokens and time")
     bad += [f"{w}: at least {MIN_SAMPLES} requests needed" for w, n in counts.items() if n < MIN_SAMPLES]
     return bad

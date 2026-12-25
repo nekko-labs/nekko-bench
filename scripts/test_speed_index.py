@@ -57,6 +57,12 @@ class CheckSubmission(unittest.TestCase):
         slow = {**SAMPLE, "decodeTps": 10.0}
         self.assertIn("does not match", si.check_submission(changed("samples", [slow] * 3))[0])
 
+    def test_rounded_speed_on_a_long_slow_reply_is_fine(self):
+        # A real Muse Glimmer 1.5 reply on an M1 Max: 3,534 tokens in 315.36 s is 11.206 tok/s, saved as 11.2.
+        real = {**SAMPLE, "ttftS": 31.49, "wallS": 346.85, "tokens": 3535, "decodeTps": 11.2}
+        self.assertEqual(si.check_submission(changed("samples", [real] * 3)), [])
+        self.assertTrue(si.check_submission(changed("samples", [{**real, "decodeTps": 11.0}] * 3)))
+
     def test_odd_shapes_do_not_crash(self):
         for d in (None, [], {}, changed("samples", [1]), changed("hardware", 3), changed("samples", {})):
             self.assertTrue(si.check_submission(d))
