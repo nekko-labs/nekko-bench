@@ -41,3 +41,6 @@ jobs:
 
       - name: Validate results/index.json
         run: python scripts/check_results.py
+
+      - name: Check shared speed runs and results/speed.json
+        run: python scripts/speed_index.py --check

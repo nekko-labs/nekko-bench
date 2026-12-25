@@ -134,6 +134,7 @@ def stream(ep: rt.Endpoint, prompt: str, max_tokens: int, power: Power, temperat
         "decode_tps": round((tokens - 1) / (last - first), 1) if first and last and last > first else None,
         "wall_s": round(t1 - t0, 2),
         "tokens": tokens,
+        "server_counted": usage is not None,
         "avg_w": pw["avg_w"], "joules": pw["joules"],
         "tokens_per_joule": round(tokens / pw["joules"], 3) if pw["joules"] else None,
         "starts_with_code": text.lstrip().startswith("```"),

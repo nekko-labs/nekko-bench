@@ -1,5 +1,23 @@
 # Contributing
 
+## Share a quick speed run (any GPU or Mac)
+
+The easiest way is the standard run, which starts the engine for you:
+[step by step](submissions/README.md#the-standard-run-step-by-step-on-a-mac). To test an engine you
+already use, follow the rest of this section.
+
+Start any engine with an OpenAI-compatible server and one model loaded, then run:
+
+```
+python scripts/quick.py --base-url http://127.0.0.1:8080/v1 \
+    --engine llama.cpp --engine-version b12900 --model qwen3.8-27b \
+    --weights lmstudio-community/Qwen3.8-27B-GGUF --quant Q4_K_M --by your-github-name
+python scripts/speed_index.py
+```
+
+It needs Python 3.9 or newer and nothing else. Open a pull request with the new file in
+`submissions/` and the updated `results/speed.json`. See [submissions/README.md](submissions/README.md).
+
 ## Adding a run
 
 A run is a folder under `runs/` produced by `scripts/bench.py`. Add yours by PR.
