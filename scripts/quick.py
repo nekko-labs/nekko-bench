@@ -107,9 +107,13 @@ def steps(names: list[str]):
 
 def measure(args: argparse.Namespace, power) -> list[dict]:
     ep = SimpleNamespace(base_url=args.base_url.rstrip("/"), model_id=args.served_model)
-    extra = dict(NO_THINK)
-    if args.engine in ("ollama", "lm-studio"):
-        extra["reasoning_effort"] = "none"
+    if args.reasoning_effort:
+        extra = {"reasoning_effort": args.reasoning_effort,
+                 "chat_template_kwargs": {"reasoning_effort": args.reasoning_effort}}
+    else:
+        extra = dict(NO_THINK)
+        if args.engine in ("ollama", "lm-studio"):
+            extra["reasoning_effort"] = "none"
     wb.stream(ep, "Say hi.", 16, power, extra=extra)
     rows = []
     for workload, sampling, step, prompts in steps(args.workloads):
@@ -118,7 +122,8 @@ def measure(args: argparse.Namespace, power) -> list[dict]:
                           sampling["seed"], extra)
             if not r["server_counted"]:
                 sys.exit("This server does not report token counts when streaming, so its speed cannot be measured fairly.")
-            passed = ps.check_reply(step.get("check", "none"), prompt, r["text"])
+            passed = ps.check_reply(step.get("check", "none"), prompt,
+                                    r["answer"] if args.reasoning_effort else r["text"])
             rows.append({"workload": workload, "ttftS": r["ttft_s"], "decodeTps": r["decode_tps"], "wallS": r["wall_s"],
                          "tokens": r["tokens"], "joules": r["joules"], "avgWatts": r["avg_w"], "passed": passed})
             print(f"  {workload}: {r['decode_tps']} tok/s, {r['tokens']} tokens, {r['wall_s']} s"
@@ -150,6 +155,7 @@ def main() -> int:
     p.add_argument("--by", required=True, help="your GitHub name, shown publicly")
     p.add_argument("--served-model", help="model id the server expects (default: the only one it lists)")
     p.add_argument("--workloads", nargs="+", default=["chat", "code-edit"], choices=["chat", "code-edit", "website"])
+    p.add_argument("--reasoning-effort", help="for models that cannot turn thinking off: low, high ... (default: thinking off)")
     p.add_argument("--gpu")
     p.add_argument("--memory-gb", type=int, help="VRAM per card, or unified memory")
     p.add_argument("--gpu-count", type=int)
@@ -157,6 +163,8 @@ def main() -> int:
     p.add_argument("--notes", default="", help="launch flags that matter, context size")
     p.add_argument("--out", type=Path, default=si.SUBMISSIONS)
     args = p.parse_args()
+    if args.reasoning_effort:
+        args.notes = f"thinking on, effort {args.reasoning_effort}. {args.notes}".strip()
 
     hw = hardware(args)
     args.served_model = args.served_model or served_model(args.base_url)

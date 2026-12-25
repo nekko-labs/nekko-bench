@@ -14,6 +14,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import promptsets as ps  # noqa: E402
 import speed_index as si  # noqa: E402
+import standard_run  # noqa: E402
 
 SAMPLE = {"workload": "chat", "ttftS": 0.1, "decodeTps": 100.0, "wallS": 1.4, "tokens": 128, "joules": 400.0,
           "avgWatts": 300.0, "passed": None}
@@ -100,6 +101,9 @@ class FakeServer(BaseHTTPRequestHandler):
         reply = f"```rust\n{ref}\n```" if ref else "Hello there, this is a reply."
         self.send_response(200)
         self.end_headers()
+        if body.get("reasoning_effort") == "low":  # a wrong draft while thinking must not count as the answer
+            self.wfile.write(b'data: {"choices": [{"delta": {"reasoning_content": "```rust\\nfn wrong() {}\\n```"}}]}\n\n')
+            self.wfile.flush()
         third = len(reply) // 3 + 1
         for i in range(0, len(reply), third):
             time.sleep(0.02)
@@ -164,6 +168,38 @@ class Standard(unittest.TestCase):
             self.assertEqual(len(files), 1, r.stdout + r.stderr)
             self.assertIn("gemma-4-e4b-qat", r.stdout)
             self.assertEqual(json.loads(files[0].read_text())["engine"], {"name": "llama.cpp", "version": "b12900"})
+
+    def test_a_model_that_always_thinks_is_judged_on_its_answer(self):
+        r, files = self.run_one("--models", "muse-glimmer-1.5-30b", "--quant", "Q6_K")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        d = files[0]
+        self.assertEqual(d["model"]["quant"], "Q6_K")
+        self.assertTrue(d["notes"].startswith("thinking on, effort low."))
+        self.assertEqual([s["passed"] for s in d["samples"] if s["workload"] == "code-edit"], [True] * 3)
+
+    def test_stops_when_llama_cpp_is_too_old_for_the_model(self):
+        r, files = self.run_one("--models", "mistral-5-nano")
+        self.assertEqual((r.returncode, files), (1, []))
+        self.assertIn("needs llama.cpp b13465", r.stderr)
+
+    def run_one(self, *flags: str):
+        here = str(Path(__file__).parent)
+        with tempfile.TemporaryDirectory() as tmp:
+            stub = Path(tmp) / "llama-server"
+            stub.write_text(STUB.format(python=sys.executable, scripts=here))
+            stub.chmod(0o755)
+            r = subprocess.run(
+                [sys.executable, here + "/standard_run.py", "--by", "someone", "--llama-server", str(stub), *flags,
+                 "--gpu", "Apple M5 Max", "--memory-gb", "64", "--out", tmp + "/out", "--skip-power-check"],
+                capture_output=True, text=True, timeout=90)
+            return r, [json.loads(p.read_text()) for p in Path(tmp, "out").rglob("*.json")]
+
+
+class BuildNumber(unittest.TestCase):
+    def test_old_and_new_version_lines(self):
+        self.assertEqual(standard_run.build_number("version: 12969 (abc1234)\nbuilt with clang"), 12969)
+        self.assertEqual(standard_run.build_number("version: 1.2.0-dev (build 13494, commit 22089e2be)"), 13494)
+        self.assertIsNone(standard_run.build_number("version: 1.2.0"))
 
 
 if __name__ == "__main__":

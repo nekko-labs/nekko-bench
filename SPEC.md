@@ -59,6 +59,8 @@ Standard-library Python 3 (`scripts/bench.py`). No install required. Measures to
 
 A broad, public database of local model speed across many GPUs and Macs. Anyone runs `scripts/quick.py` against the engine they already use and shares one small file by pull request. `scripts/speed_index.py` checks every file, computes the figures from its samples and builds `results/speed.json` (schema `nekko-bench/speed/1`). A row is marked confirmed when a different person gets within 15% on the same setup. The app's feed, `results/index.json`, is separate and unchanged.
 
+`scripts/standard_run.py` can also run Muse Glimmer 1.5 30B and Mistral 5 Nano when they are named. Neither can turn thinking off, so they run at low effort, their notes say so, and edits are judged on the answer without the reasoning.
+
 ### CI [shipped]
 
 GitHub Actions: unit tests + feed validation on every PR.

@@ -105,7 +105,7 @@ def stream(ep: rt.Endpoint, prompt: str, max_tokens: int, power: Power, temperat
                                  headers={"Content-Type": "application/json"})
     t0 = time.perf_counter()
     first = last = None
-    chunks, usage, text, finish = 0, None, "", None
+    chunks, usage, text, answer, finish = 0, None, "", "", None
     with urllib.request.urlopen(req, timeout=1800) as r:
         for raw in r:
             line = raw.decode("utf-8", "replace").strip()
@@ -119,6 +119,7 @@ def stream(ep: rt.Endpoint, prompt: str, max_tokens: int, power: Power, temperat
             for ch in ev.get("choices") or []:
                 finish = ch.get("finish_reason") or finish
                 d = ch.get("delta") or {}
+                answer += d.get("content") or ""
                 piece = d.get("content") or d.get("reasoning_content") or d.get("reasoning") or ""
                 if piece:
                     now = time.perf_counter()
@@ -142,6 +143,7 @@ def stream(ep: rt.Endpoint, prompt: str, max_tokens: int, power: Power, temperat
         "chars": len(text),
         "finish": finish,
         "text": text,
+        "answer": answer,  # text without the reasoning, where the server separates them
     }
 
 
