@@ -67,6 +67,9 @@ def check_submission(d: object) -> list[str]:
             v = got.get(field)
             if type(v) is not kind or not v or (kind is str and len(v) > 120) or (kind is int and v < 1):
                 bad.append(f"{part}.{field} is missing or invalid")
+    cores = d["hardware"].get("gpuCores") if isinstance(d.get("hardware"), dict) else None
+    if cores is not None and (type(cores) is not int or cores < 1):
+        bad.append("hardware.gpuCores must be a whole number or null")
     if bad:
         return bad
     if d["hardware"]["class"] != hardware_class_of(d["hardware"]["gpu"]):
@@ -110,7 +113,8 @@ def rows_of(d: dict, source: str) -> list[dict]:
             "model": d["model"]["name"], "weights": d["model"]["weights"], "quant": d["model"]["quant"],
             "engine": d["engine"]["name"], "engineVersion": d["engine"]["version"], "drafter": d["model"]["drafter"],
             "gpu": d["hardware"]["gpu"], "hardwareClass": d["hardware"]["class"],
-            "memoryGb": d["hardware"]["memoryGb"], "gpuCount": d["hardware"]["gpuCount"], "os": d["hardware"]["os"],
+            "memoryGb": d["hardware"]["memoryGb"], "gpuCount": d["hardware"]["gpuCount"],
+            "gpuCores": d["hardware"].get("gpuCores"), "os": d["hardware"]["os"],
             "workload": workload,
             "decodeTps": round(statistics.median(s["decodeTps"] for s in ss), 1),
             "ttftS": round(statistics.median(s["ttftS"] for s in ss), 3),
@@ -136,7 +140,7 @@ def reference_rows(index: dict) -> list[dict]:
             "model": model, "weights": repo, "quant": quant,
             "engine": "llama.cpp" if engine == "llama" else engine, "engineVersion": r.get("engineVersion"),
             "drafter": drafter, "gpu": hw["gpu"], "hardwareClass": hw["class"], "memoryGb": hw["vramGb"],
-            "gpuCount": 1, "os": hw["os"], "workload": r["workload"], "decodeTps": r["decodeTps"], "ttftS": None,
+            "gpuCount": 1, "gpuCores": None, "os": hw["os"], "workload": r["workload"], "decodeTps": r["decodeTps"], "ttftS": None,
             "kjPer10kTokens": r["kjPer10kTokens"], "passed": None if r["passed"] == "n/a" else r["passed"],
             "by": "nekko-labs", "date": r["date"], "source": f"runs/{r['run']}",
         })
@@ -147,7 +151,7 @@ def mark_confirmed(rows: list[dict]) -> None:
     """A row is confirmed when someone else got within 15% on the same setup."""
     groups = defaultdict(list)
     for r in rows:
-        groups[tuple(r[k] for k in ("model", "quant", "engine", "drafter", "hardwareClass", "memoryGb", "gpuCount",
+        groups[tuple(r[k] for k in ("model", "quant", "engine", "drafter", "hardwareClass", "memoryGb", "gpuCount", "gpuCores",
                                     "workload"))].append(r)
     for group in groups.values():
         for r in group:

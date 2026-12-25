@@ -2,6 +2,10 @@
 
 ## Share a quick speed run (any GPU or Mac)
 
+The easiest way is the standard run, which starts the engine for you:
+[step by step](submissions/README.md#the-standard-run-step-by-step-on-a-mac). To test an engine you
+already use, follow the rest of this section.
+
 Start any engine with an OpenAI-compatible server and one model loaded, then run:
 
 ```
@@ -11,7 +15,7 @@ python scripts/quick.py --base-url http://127.0.0.1:8080/v1 \
 python scripts/speed_index.py
 ```
 
-It needs Python 3.11 and nothing else. Open a pull request with the new file in
+It needs Python 3.9 or newer and nothing else. Open a pull request with the new file in
 `submissions/` and the updated `results/speed.json`. See [submissions/README.md](submissions/README.md).
 
 ## Adding a run

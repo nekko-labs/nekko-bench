@@ -65,10 +65,16 @@ def nvidia_cards() -> list[tuple[str, int, str]]:
     return cards
 
 
+def mac_gpu_cores() -> int | None:
+    """Macs with one chip name ship with different GPU sizes, so the name alone is not enough."""
+    m = re.search(r"Total Number of Cores:\s*(\d+)", sh("system_profiler", "SPDisplaysDataType"))
+    return int(m.group(1)) if m else None
+
+
 def hardware(args: argparse.Namespace) -> dict:
     """The machine that serves the model. Flags win over detection."""
     local = urlparse(args.base_url).hostname in LOOPBACK
-    gpu, memory, count, driver = args.gpu, args.memory_gb, args.gpu_count, None
+    gpu, memory, count, driver, cores = args.gpu, args.memory_gb, args.gpu_count, None, None
     if not local and not (gpu and memory and args.os):
         sys.exit("The server is not on this machine: pass its --gpu, --memory-gb and --os.")
     if local and not gpu:
@@ -81,10 +87,11 @@ def hardware(args: argparse.Namespace) -> dict:
         elif platform.system() == "Darwin":
             gpu = sh("sysctl", "-n", "machdep.cpu.brand_string")
             memory = memory or round(int(sh("sysctl", "-n", "hw.memsize") or 0) / 1024**3)
+            cores = mac_gpu_cores()
     if not gpu or not memory:
         sys.exit("Could not detect the hardware: pass --gpu \"AMD Radeon RX 9070 XT\" --memory-gb 16.")
     return {"gpu": gpu, "class": hardware_class_of(gpu), "memoryGb": memory, "gpuCount": count or 1,
-            "os": args.os or OS_NAMES.get(platform.system(), "other"), "driver": driver}
+            "os": args.os or OS_NAMES.get(platform.system(), "other"), "driver": driver, "gpuCores": cores}
 
 
 def steps(names: list[str]):

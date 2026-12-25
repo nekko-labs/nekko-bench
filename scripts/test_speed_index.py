@@ -45,7 +45,7 @@ class CheckSubmission(unittest.TestCase):
         cases = {
             "schema": "x", "measuredAt": "today", "by": "a b", "notes": "C:/Users/jane/model.gguf",
             "hardware.class": "nvidia-rtx-5090", "hardware.memoryGb": 0, "model.quant": "",
-            "samples": [SAMPLE] * 2,
+            "hardware.gpuCores": "40", "samples": [SAMPLE] * 2,
         }
         for path, value in cases.items():
             with self.subTest(path):
@@ -69,6 +69,13 @@ class Feed(unittest.TestCase):
         self.assertFalse(a[0]["confirmed"])
         si.mark_confirmed(a + si.rows_of(changed("by", "other"), "c"))
         self.assertTrue(a[0]["confirmed"])
+
+    def test_different_gpu_sizes_do_not_confirm(self):
+        a = si.rows_of(changed("hardware.gpuCores", 40), "a")
+        b = changed("hardware.gpuCores", 32)
+        b["by"] = "other"
+        si.mark_confirmed(a + si.rows_of(b, "b"))
+        self.assertFalse(a[0]["confirmed"])
 
     def test_committed_feed_builds(self):
         feed, errors = si.build()
@@ -125,6 +132,38 @@ class Quick(unittest.TestCase):
         edit = next(r for r in si.rows_of(d, "x") if r["workload"] == "code-edit")
         self.assertEqual(edit["passed"], "3/3")
         self.assertIsNone(edit["kjPer10kTokens"])
+
+
+STUB = """#!{python}
+import sys
+sys.path.insert(0, {scripts!r})
+if "--version" in sys.argv:
+    print("version: 12900 (abc)", file=sys.stderr); sys.exit()
+if any("gemma" in a for a in sys.argv):
+    print("cannot download"); sys.exit(1)
+from http.server import ThreadingHTTPServer
+from test_speed_index import FakeServer
+ThreadingHTTPServer(("127.0.0.1", int(sys.argv[sys.argv.index("--port") + 1])), FakeServer).serve_forever()
+"""
+
+
+@unittest.skipIf(sys.platform == "win32", "the stand-in engine is a shell script")
+class Standard(unittest.TestCase):
+    def test_saves_what_worked_and_reports_what_did_not(self):
+        here = str(Path(__file__).parent)
+        with tempfile.TemporaryDirectory() as tmp:
+            stub = Path(tmp) / "llama-server"
+            stub.write_text(STUB.format(python=sys.executable, scripts=here))
+            stub.chmod(0o755)
+            r = subprocess.run(
+                [sys.executable, here + "/standard_run.py", "--by", "someone", "--llama-server", str(stub),
+                 "--gpu", "Apple M5 Max", "--memory-gb", "64", "--out", tmp + "/out", "--skip-power-check"],
+                capture_output=True, text=True, timeout=90)
+            files = list(Path(tmp, "out").rglob("*.json"))
+            self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+            self.assertEqual(len(files), 1, r.stdout + r.stderr)
+            self.assertIn("gemma-4-e4b-qat", r.stdout)
+            self.assertEqual(json.loads(files[0].read_text())["engine"], {"name": "llama.cpp", "version": "b12900"})
 
 
 if __name__ == "__main__":
