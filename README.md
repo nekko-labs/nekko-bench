@@ -9,6 +9,9 @@ It measures speed and GPU energy. It does not measure answer quality, except tha
 a reply must be complete (a website must end in `</html>`, a code edit must be
 the right file).
 
+The one quality test here is separate: [small jobs](small-jobs/README.md) checks whether a small
+local model can name chats, suggest replies and route prompts in English and Japanese.
+
 ## What it measures, and why
 
 Each request is streamed and timed by the client the same way for every engine:
