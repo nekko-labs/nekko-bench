@@ -44,6 +44,10 @@ class SmallJobsTests(unittest.TestCase):
         routes = [c["expect"] for c in self.cases["routing"]]
         self.assertEqual(routes.count("quick"), routes.count("complex"))
 
+    def test_title_cases_do_not_reuse_the_prompts_examples(self):
+        for case in self.cases["titles"]:  # else a model that copies an example would pass
+            self.assertNotRegex(case["request"], r"2391|214|#17")
+
     def test_word_list_matches_the_app(self):
         route = sj.word_list_route()
         self.assertEqual(route("Refactoring the parser"), "complex")
@@ -78,6 +82,15 @@ class SmallJobsTests(unittest.TestCase):
         bad = {"next": "Use Redis", "options": ["テストして", "テストして"]}
         self.assertEqual(sj.check_suggestion(case, json.dumps(bad)),
                          ["repeated option", "wrong language", "off topic", "repeats something settled"])
+
+    def test_trial_prompts_change_only_titles_and_suggestions(self):
+        for job in sj.JOBS:
+            case = next(c for c in self.cases[job] if c["lang"] == "ja")
+            app, trial = sj.request_for(job, case), sj.request_for(job, case, trial=True)
+            self.assertEqual(app == trial, job in ("routing", "commands"), job)
+            if app != trial:
+                self.assertIn("Japanese", trial["prompt"])
+                self.assertNotIn("PNG", trial["prompt"])
 
     def test_interval_and_worst_repeat(self):
         low, high = sj.wilson(9, 10)

@@ -99,6 +99,45 @@ def suggest_prompt(messages: list[dict]) -> str:
     )
 
 
+# --- Trial wording for the same two jobs: what better prompts alone can fix, before any training. ---
+
+SUGGESTION_SCHEMA = {"type": "json_schema", "json_schema": {"name": "suggestions", "strict": True, "schema": {
+    "type": "object", "additionalProperties": False, "required": ["next", "options"],
+    "properties": {"next": {"type": "string"},
+                   "options": {"type": "array", "items": {"type": "string"}, "minItems": 2, "maxItems": 3}}}}}
+
+
+def language_of(text: str) -> str:
+    return "Japanese" if JAPANESE.search(text) else "the language of the request"
+
+
+def trial_title_prompt(request: str, done: str) -> str:
+    return (
+        "Write a short label for this chat, for a sidebar list.\n"
+        f"- 2 to 4 words, in {language_of(request)}.\n"
+        "- Name the specific thing the chat is about, not only the kind of task.\n"
+        "- If the request has an issue, PR or ticket number, start with it, like \"Issue #17\".\n"
+        "- Answer with only the label.\n\n"
+        f"Request: {cut16(request, 600)}\nWhat was done: {cut16(done, 240)}\nLabel:"
+    )
+
+
+def trial_suggest_prompt(messages: list[dict]) -> str:
+    said = [m["content"] for m in messages if m["role"] == "user"]
+    talk = "\n\n".join(f"{'Assistant' if m['role'] == 'assistant' else 'User'}: {cut16(m['content'], 800).strip()}"
+                       for m in messages[-6:])
+    return (
+        "Below is a chat between a user and an assistant that can work on their computer. "
+        "Write what the user is most likely to type next, answering the assistant's last message.\n"
+        f"- Write in {language_of(said[-1])}, as the user speaking to the assistant.\n"
+        "- \"next\": the most likely message, under 20 words.\n"
+        "- \"options\": 2 or 3 different messages, each under 8 words.\n"
+        "- Mention things from the assistant's last message. Never ask for work that is done or a choice the user rejected.\n"
+        "Reply with JSON: {\"next\": string, \"options\": [string, string]}.\n\n"
+        f"Chat:\n{talk}"
+    )
+
+
 def route_prompt(prompt: str) -> str:
     return (
         "Decide which kind of AI model should take a request.\n"
@@ -127,7 +166,7 @@ def choice_format(key: str, values) -> dict:
     return {"type": "json_schema", "json_schema": {"name": key, "strict": True, "schema": schema}}
 
 
-def request_for(job: str, case: dict) -> dict:
+def request_for(job: str, case: dict, trial: bool = False) -> dict:
     """The part of the chat request that depends on the job. Titles and suggestions use the app's own limits."""
     if job == "routing":
         return {"prompt": route_prompt(case["prompt"]), "temperature": 0, "max_tokens": 24,
@@ -136,7 +175,11 @@ def request_for(job: str, case: dict) -> dict:
         return {"prompt": command_prompt(case["prompt"]), "temperature": 0, "max_tokens": 24,
                 "response_format": choice_format("command", COMMANDS)}
     if job == "titles":
-        return {"prompt": title_prompt(case["request"], case.get("done", "")), "temperature": 0.2, "max_tokens": 24}
+        write = trial_title_prompt if trial else title_prompt
+        return {"prompt": write(case["request"], case.get("done", "")), "temperature": 0.2, "max_tokens": 24}
+    if trial:
+        return {"prompt": trial_suggest_prompt(case["messages"]), "temperature": 0.4, "max_tokens": 220,
+                "response_format": SUGGESTION_SCHEMA}
     return {"prompt": suggest_prompt(case["messages"]), "temperature": 0.4, "max_tokens": 220}
 
 
@@ -262,6 +305,12 @@ def load_cases(path: Path = CASES) -> dict:
     return data
 
 
+def cases_hash(cases: dict, jobs) -> dict:
+    """One hash per job, so changing one job's cases does not cast doubt on runs of the others."""
+    return {job: hashlib.sha256(json.dumps(cases[job], ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+            for job in jobs}
+
+
 def wilson(passed: int, total: int) -> tuple[float, float]:
     """95% interval for a pass rate. Small sets have wide ones, and the report shows them."""
     if not total:
@@ -351,6 +400,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--label", help="name for the run folder (default: the model name)")
     ap.add_argument("--weights", help="where the weights came from and their sha256, recorded in the manifest")
     ap.add_argument("--hardware", help="the machine, recorded in the manifest")
+    ap.add_argument("--trial-prompts", action="store_true",
+                    help="use this file's trial wording for titles and suggestions, not the app's")
     ap.add_argument("--jobs", default=",".join(JOBS))
     ap.add_argument("--repeats", type=int, default=1, help="titles and suggestions use sampling; repeats use new seeds")
     ap.add_argument("--timeout", type=float, default=120)
@@ -382,7 +433,7 @@ def main(argv: list[str] | None = None) -> int:
         for job in jobs:
             for repeat in range(args.repeats if job in ("titles", "suggestions") else 1):
                 for case in cases[job]:
-                    got = ask(args.base_url, args.model, request_for(job, case), repeat + 1, args.timeout, key)
+                    got = ask(args.base_url, args.model, request_for(job, case, args.trial_prompts), repeat + 1, args.timeout, key)
                     wrong = ["request failed"] if got["error"] else check(job, case, got["text"])
                     rows.append({"job": job, "repeat": repeat, **{k: case[k] for k in ("id", "lang", "kind", "expect") if k in case},
                                  **got, "wrong": wrong})
@@ -393,7 +444,7 @@ def main(argv: list[str] | None = None) -> int:
     folder.mkdir(parents=True)
     manifest = {"schema": "nekko-bench/small-jobs-run/1", "label": label, "date": now.isoformat(timespec="seconds"),
                 "model": args.model, "weights": args.weights, "hardware": args.hardware, "os": platform.system(),
-                "repeats": args.repeats, "casesSha256": hashlib.sha256(CASES.read_bytes()).hexdigest(), "summary": summary}
+                "repeats": args.repeats, "prompts": "trial" if args.trial_prompts else "app", "casesSha256": cases_hash(cases, summary), "summary": summary}
     (folder / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     (folder / "raw.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     report = markdown(label, summary)

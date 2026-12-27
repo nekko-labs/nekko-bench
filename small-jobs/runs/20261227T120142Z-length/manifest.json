@@ -1,0 +1,70 @@
+{
+  "schema": "nekko-bench/small-jobs-run/1",
+  "label": "length",
+  "date": "2026-12-27T12:01:42+00:00",
+  "model": null,
+  "weights": null,
+  "hardware": null,
+  "os": "Linux",
+  "repeats": 1,
+  "casesSha256": {
+    "routing": "cef9a68123b2c7afbf595d4eece9a933a76ce8cfd9ccaba2227143a0f8ceeed8"
+  },
+  "summary": {
+    "routing": {
+      "passed": 37,
+      "total": 60,
+      "rate": 0.617,
+      "low": 0.49,
+      "high": 0.729,
+      "byLanguage": {
+        "en": {
+          "passed": 19,
+          "total": 30,
+          "rate": 0.633,
+          "low": 0.455,
+          "high": 0.781
+        },
+        "ja": {
+          "passed": 18,
+          "total": 30,
+          "rate": 0.6,
+          "low": 0.423,
+          "high": 0.754
+        }
+      },
+      "byKind": {
+        "length": {
+          "passed": 0,
+          "total": 20,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.161
+        },
+        "plain": {
+          "passed": 17,
+          "total": 20,
+          "rate": 0.85,
+          "low": 0.64,
+          "high": 0.948
+        },
+        "trap": {
+          "passed": 20,
+          "total": 20,
+          "rate": 1.0,
+          "low": 0.839,
+          "high": 1.0
+        }
+      },
+      "hardSentToSmall": {
+        "count": 13,
+        "of": 30
+      },
+      "mistakes": {
+        "chose quick": 13,
+        "chose complex": 10
+      }
+    }
+  },
+  "prompts": null
+}

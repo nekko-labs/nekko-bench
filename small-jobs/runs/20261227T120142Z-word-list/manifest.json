@@ -1,0 +1,70 @@
+{
+  "schema": "nekko-bench/small-jobs-run/1",
+  "label": "word-list",
+  "date": "2026-12-27T12:01:42+00:00",
+  "model": null,
+  "weights": null,
+  "hardware": null,
+  "os": "Linux",
+  "repeats": 1,
+  "casesSha256": {
+    "routing": "cef9a68123b2c7afbf595d4eece9a933a76ce8cfd9ccaba2227143a0f8ceeed8"
+  },
+  "summary": {
+    "routing": {
+      "passed": 29,
+      "total": 60,
+      "rate": 0.483,
+      "low": 0.362,
+      "high": 0.607,
+      "byLanguage": {
+        "en": {
+          "passed": 14,
+          "total": 30,
+          "rate": 0.467,
+          "low": 0.302,
+          "high": 0.639
+        },
+        "ja": {
+          "passed": 15,
+          "total": 30,
+          "rate": 0.5,
+          "low": 0.332,
+          "high": 0.668
+        }
+      },
+      "byKind": {
+        "length": {
+          "passed": 9,
+          "total": 20,
+          "rate": 0.45,
+          "low": 0.258,
+          "high": 0.658
+        },
+        "plain": {
+          "passed": 20,
+          "total": 20,
+          "rate": 1.0,
+          "low": 0.839,
+          "high": 1.0
+        },
+        "trap": {
+          "passed": 0,
+          "total": 20,
+          "rate": 0.0,
+          "low": 0.0,
+          "high": 0.161
+        }
+      },
+      "hardSentToSmall": {
+        "count": 19,
+        "of": 30
+      },
+      "mistakes": {
+        "chose quick": 19,
+        "chose complex": 12
+      }
+    }
+  },
+  "prompts": null
+}
