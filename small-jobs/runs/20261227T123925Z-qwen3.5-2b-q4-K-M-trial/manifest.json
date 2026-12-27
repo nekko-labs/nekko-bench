@@ -1,0 +1,81 @@
+{
+  "schema": "nekko-bench/small-jobs-run/1",
+  "label": "qwen3.5-2b-q4_K_M-trial",
+  "date": "2026-12-27T12:39:25+00:00",
+  "model": "qwen3.5-2b-q4_K_M",
+  "weights": "docker.io/ai/qwen3.5:2b-q4_K_M sha256:aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+  "hardware": "4-core x86 cloud machine, CPU only, 15 GB RAM",
+  "os": "Linux",
+  "repeats": 3,
+  "prompts": "trial",
+  "casesSha256": {
+    "titles": "e0d77f329320e7bc55232ea9e8d5ce95669e80866d9a11e703d17189284c65e0",
+    "suggestions": "123b561b55240ea2c4231eda22b05a21c5c6ee32ad273f07e954bf69806b7da6"
+  },
+  "summary": {
+    "titles": {
+      "passed": 10,
+      "total": 16,
+      "rate": 0.625,
+      "low": 0.386,
+      "high": 0.815,
+      "byLanguage": {
+        "en": {
+          "passed": 2,
+          "total": 8,
+          "rate": 0.25,
+          "low": 0.071,
+          "high": 0.591
+        },
+        "ja": {
+          "passed": 8,
+          "total": 8,
+          "rate": 1.0,
+          "low": 0.676,
+          "high": 1.0
+        }
+      },
+      "mistakes": {
+        "not 2 to 4 words": 8,
+        "misses the subject": 3,
+        "does not lead with the number": 2
+      },
+      "seconds": {
+        "median": 1.95,
+        "p95": 2.47
+      }
+    },
+    "suggestions": {
+      "passed": 9,
+      "total": 12,
+      "rate": 0.75,
+      "low": 0.468,
+      "high": 0.911,
+      "byLanguage": {
+        "en": {
+          "passed": 5,
+          "total": 6,
+          "rate": 0.833,
+          "low": 0.436,
+          "high": 0.97
+        },
+        "ja": {
+          "passed": 4,
+          "total": 6,
+          "rate": 0.667,
+          "low": 0.3,
+          "high": 0.903
+        }
+      },
+      "mistakes": {
+        "repeated option": 2,
+        "off topic": 1,
+        "option too long": 1
+      },
+      "seconds": {
+        "median": 5.81,
+        "p95": 7.97
+      }
+    }
+  }
+}

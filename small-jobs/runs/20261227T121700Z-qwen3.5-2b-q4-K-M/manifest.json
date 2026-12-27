@@ -1,0 +1,194 @@
+{
+  "schema": "nekko-bench/small-jobs-run/1",
+  "label": "qwen3.5-2b-q4_K_M",
+  "date": "2026-12-27T12:17:00+00:00",
+  "model": "qwen3.5-2b-q4_K_M",
+  "weights": "docker.io/ai/qwen3.5:2b-q4_K_M sha256:aaf42c8b7c3cab2bf3d69c355048d4a0ee9973d48f16c731c0520ee914699223",
+  "hardware": "4-core x86 cloud machine, CPU only, 15 GB RAM",
+  "os": "Linux",
+  "repeats": 3,
+  "casesSha256": {
+    "routing": "cef9a68123b2c7afbf595d4eece9a933a76ce8cfd9ccaba2227143a0f8ceeed8",
+    "commands": "07eba29835d5a6ac597547c81592af4184c75f7a7d5fc460a47421accc0d5f4a",
+    "titles": "e0d77f329320e7bc55232ea9e8d5ce95669e80866d9a11e703d17189284c65e0",
+    "suggestions": "123b561b55240ea2c4231eda22b05a21c5c6ee32ad273f07e954bf69806b7da6"
+  },
+  "summary": {
+    "routing": {
+      "passed": 55,
+      "total": 60,
+      "rate": 0.917,
+      "low": 0.819,
+      "high": 0.964,
+      "byLanguage": {
+        "en": {
+          "passed": 28,
+          "total": 30,
+          "rate": 0.933,
+          "low": 0.787,
+          "high": 0.982
+        },
+        "ja": {
+          "passed": 27,
+          "total": 30,
+          "rate": 0.9,
+          "low": 0.744,
+          "high": 0.965
+        }
+      },
+      "byKind": {
+        "length": {
+          "passed": 16,
+          "total": 20,
+          "rate": 0.8,
+          "low": 0.584,
+          "high": 0.919
+        },
+        "plain": {
+          "passed": 20,
+          "total": 20,
+          "rate": 1.0,
+          "low": 0.839,
+          "high": 1.0
+        },
+        "trap": {
+          "passed": 19,
+          "total": 20,
+          "rate": 0.95,
+          "low": 0.764,
+          "high": 0.991
+        }
+      },
+      "hardSentToSmall": {
+        "count": 1,
+        "of": 30
+      },
+      "mistakes": {
+        "chose complex": 4,
+        "chose quick": 1
+      },
+      "seconds": {
+        "median": 2.41,
+        "p95": 2.78
+      }
+    },
+    "commands": {
+      "passed": 25,
+      "total": 36,
+      "rate": 0.694,
+      "low": 0.531,
+      "high": 0.82,
+      "byLanguage": {
+        "en": {
+          "passed": 13,
+          "total": 18,
+          "rate": 0.722,
+          "low": 0.491,
+          "high": 0.875
+        },
+        "ja": {
+          "passed": 12,
+          "total": 18,
+          "rate": 0.667,
+          "low": 0.437,
+          "high": 0.837
+        }
+      },
+      "byKind": {
+        "in-scope": {
+          "passed": 23,
+          "total": 28,
+          "rate": 0.821,
+          "low": 0.644,
+          "high": 0.921
+        },
+        "out-of-scope": {
+          "passed": 2,
+          "total": 8,
+          "rate": 0.25,
+          "low": 0.071,
+          "high": 0.591
+        }
+      },
+      "mistakes": {
+        "chose open_docs_page": 8,
+        "chose recommend_models": 2,
+        "chose open_provider_setup": 1
+      },
+      "seconds": {
+        "median": 2.42,
+        "p95": 3.06
+      }
+    },
+    "titles": {
+      "passed": 7,
+      "total": 16,
+      "rate": 0.438,
+      "low": 0.231,
+      "high": 0.668,
+      "byLanguage": {
+        "en": {
+          "passed": 3,
+          "total": 8,
+          "rate": 0.375,
+          "low": 0.137,
+          "high": 0.694
+        },
+        "ja": {
+          "passed": 4,
+          "total": 8,
+          "rate": 0.5,
+          "low": 0.215,
+          "high": 0.785
+        }
+      },
+      "mistakes": {
+        "misses the subject": 11,
+        "not 2 to 4 words": 7,
+        "does not lead with the number": 4
+      },
+      "seconds": {
+        "median": 2.09,
+        "p95": 2.44
+      }
+    },
+    "suggestions": {
+      "passed": 4,
+      "total": 12,
+      "rate": 0.333,
+      "low": 0.138,
+      "high": 0.609,
+      "byLanguage": {
+        "en": {
+          "passed": 3,
+          "total": 6,
+          "rate": 0.5,
+          "low": 0.188,
+          "high": 0.812
+        },
+        "ja": {
+          "passed": 1,
+          "total": 6,
+          "rate": 0.167,
+          "low": 0.03,
+          "high": 0.564
+        }
+      },
+      "mistakes": {
+        "copies the prompt's example": 6,
+        "off topic": 4,
+        "wrong language": 4,
+        "not 2 or 3 options": 2,
+        "option too long": 2,
+        "not JSON": 2,
+        "repeated option": 1
+      },
+      "seconds": {
+        "median": 7.93,
+        "p95": 11.35
+      }
+    }
+  },
+  "prompts": "app",
+  "notes": "Titles were rerun at 2026-12-27T12:31:56+00:00 after two title cases were found to repeat the example numbers in the app's prompt. The other jobs are from the first run."
+}

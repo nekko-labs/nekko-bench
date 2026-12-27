@@ -70,8 +70,11 @@ owner: Philip
 - [x] **T10** -- nekko-agent PR #3990: delete bench/, update docs/benchmarks.md, fix all references. Done: 2026-12-03
 - [x] **T13** -- Add PolyStrata as a what-if engine (`polystrata` in `runtimes.py`) and the `qwen3.6-35b-a3b` model (Unsloth UD-Q4_K_M, the GGUF PolyStrata's setup downloads). Chat, website and code-edit runs on the RTX 5090 against llama-server, llama-server-mtp and Nekko default. Done: 2026-12-03. Notes: no combos/picks yet, so the runs do not reach the app feed (T14).
 
+- [x] **T15** -- Small jobs: test small local models on routing, setup commands, titles and suggestions, English and Japanese, with the app's word list as the baseline. Done: 2026-12-27
+
 ## Backlog / Planned
 
+- [ ] **T16** -- Small jobs: have a Japanese speaker review the Japanese cases, and run it on an 8 GB and a 16 GB laptop. Added: 2026-12-27
 - [ ] **T14** -- Curate `qwen3.6-35b-a3b` combos (polystrata, nekko, llama-server-mtp) in `results/combos.json` so the 2026-12-03 runs reach the feed. Added: 2026-12-03
 - [ ] **T11** -- App-side reader: fetch results/index.json live, cache it, bundled snapshot (#3987 work item 6). Added: 2026-12-03
 - [ ] **T12** -- Run options on the model page: show combos with their numbers and risks (#3987 work item 7). Added: 2026-12-03

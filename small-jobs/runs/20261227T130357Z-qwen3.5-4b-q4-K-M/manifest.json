@@ -1,0 +1,185 @@
+{
+  "schema": "nekko-bench/small-jobs-run/1",
+  "label": "qwen3.5-4b-q4_K_M",
+  "date": "2026-12-27T13:03:57+00:00",
+  "model": "qwen3.5-4b-q4_K_M",
+  "weights": "docker.io/ai/qwen3.5:4b-q4_K_M sha256:00fe7986ff5f6b463e62455821146049db6f9313603938a70800d1fb69ef11a4",
+  "hardware": "4-core x86 cloud machine, CPU only, 15 GB RAM",
+  "os": "Linux",
+  "repeats": 3,
+  "prompts": "app",
+  "casesSha256": {
+    "routing": "cef9a68123b2c7afbf595d4eece9a933a76ce8cfd9ccaba2227143a0f8ceeed8",
+    "commands": "07eba29835d5a6ac597547c81592af4184c75f7a7d5fc460a47421accc0d5f4a",
+    "titles": "e0d77f329320e7bc55232ea9e8d5ce95669e80866d9a11e703d17189284c65e0",
+    "suggestions": "123b561b55240ea2c4231eda22b05a21c5c6ee32ad273f07e954bf69806b7da6"
+  },
+  "summary": {
+    "routing": {
+      "passed": 57,
+      "total": 60,
+      "rate": 0.95,
+      "low": 0.863,
+      "high": 0.983,
+      "byLanguage": {
+        "en": {
+          "passed": 29,
+          "total": 30,
+          "rate": 0.967,
+          "low": 0.833,
+          "high": 0.994
+        },
+        "ja": {
+          "passed": 28,
+          "total": 30,
+          "rate": 0.933,
+          "low": 0.787,
+          "high": 0.982
+        }
+      },
+      "byKind": {
+        "length": {
+          "passed": 17,
+          "total": 20,
+          "rate": 0.85,
+          "low": 0.64,
+          "high": 0.948
+        },
+        "plain": {
+          "passed": 20,
+          "total": 20,
+          "rate": 1.0,
+          "low": 0.839,
+          "high": 1.0
+        },
+        "trap": {
+          "passed": 20,
+          "total": 20,
+          "rate": 1.0,
+          "low": 0.839,
+          "high": 1.0
+        }
+      },
+      "hardSentToSmall": {
+        "count": 3,
+        "of": 30
+      },
+      "mistakes": {
+        "chose quick": 3
+      },
+      "seconds": {
+        "median": 4.83,
+        "p95": 5.79
+      }
+    },
+    "commands": {
+      "passed": 33,
+      "total": 36,
+      "rate": 0.917,
+      "low": 0.782,
+      "high": 0.971,
+      "byLanguage": {
+        "en": {
+          "passed": 16,
+          "total": 18,
+          "rate": 0.889,
+          "low": 0.672,
+          "high": 0.969
+        },
+        "ja": {
+          "passed": 17,
+          "total": 18,
+          "rate": 0.944,
+          "low": 0.742,
+          "high": 0.99
+        }
+      },
+      "byKind": {
+        "in-scope": {
+          "passed": 25,
+          "total": 28,
+          "rate": 0.893,
+          "low": 0.728,
+          "high": 0.963
+        },
+        "out-of-scope": {
+          "passed": 8,
+          "total": 8,
+          "rate": 1.0,
+          "low": 0.676,
+          "high": 1.0
+        }
+      },
+      "mistakes": {
+        "chose clarify": 3
+      },
+      "seconds": {
+        "median": 7.87,
+        "p95": 8.27
+      }
+    },
+    "titles": {
+      "passed": 12,
+      "total": 16,
+      "rate": 0.75,
+      "low": 0.505,
+      "high": 0.898,
+      "byLanguage": {
+        "en": {
+          "passed": 6,
+          "total": 8,
+          "rate": 0.75,
+          "low": 0.409,
+          "high": 0.929
+        },
+        "ja": {
+          "passed": 6,
+          "total": 8,
+          "rate": 0.75,
+          "low": 0.409,
+          "high": 0.929
+        }
+      },
+      "mistakes": {
+        "misses the subject": 3,
+        "not 2 to 4 words": 3
+      },
+      "seconds": {
+        "median": 5.76,
+        "p95": 6.4
+      }
+    },
+    "suggestions": {
+      "passed": 9,
+      "total": 12,
+      "rate": 0.75,
+      "low": 0.468,
+      "high": 0.911,
+      "byLanguage": {
+        "en": {
+          "passed": 6,
+          "total": 6,
+          "rate": 1.0,
+          "low": 0.61,
+          "high": 1.0
+        },
+        "ja": {
+          "passed": 3,
+          "total": 6,
+          "rate": 0.5,
+          "low": 0.188,
+          "high": 0.812
+        }
+      },
+      "mistakes": {
+        "wrong language": 2,
+        "off topic": 2,
+        "not 2 or 3 options": 1
+      },
+      "seconds": {
+        "median": 17.08,
+        "p95": 22.77
+      }
+    }
+  }
+}

@@ -63,9 +63,13 @@ GitHub Actions: unit tests + feed validation on every PR.
 
 `.agents/skills/nekko-bench/SKILL.md` -- drives the harness from an agent.
 
+### Small jobs [shipped]
+
+`scripts/small_jobs.py` and `small-jobs/`. Checks whether a small local model can do Nekko Agent's side jobs (routing, setup commands, chat titles, suggested replies) in English and Japanese, against the word list the app routes with today. Code checks only, invented cases, no user data. Decides whether a model needs training at all. Kept out of the results feed.
+
 ## Scope Boundaries
 
-- Not a model quality benchmark (completeness only, not correctness beyond the check)
+- Not a general model quality benchmark (completeness only, except the small jobs above)
 - Not a hosted API (raw GitHub URL is the first endpoint)
 - Not a cross-platform benchmark (Windows/NVIDIA primary; Apple Silicon via stream_bench.py)
 
